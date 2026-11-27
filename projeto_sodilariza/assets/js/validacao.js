@@ -11,7 +11,7 @@ if (formCadastro) {
     const msgErroSenha = document.getElementById('erro-senha');
     const msgCepStatus = document.getElementById('cep-status');
 
-    // Valida CEP
+    // Valida 
     if (inputCep) {
         inputCep.addEventListener('input', (evento) => {
             let valor = evento.target.value.replace(/\D/g, '');
