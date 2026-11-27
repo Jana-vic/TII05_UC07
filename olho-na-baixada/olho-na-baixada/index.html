@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<!--
+  index.html - Estrutura da home do "De Olho na PG".
+
+  O que faz: define o "esqueleto" da página (cabeçalho, seções, rodapé).
+  Por que: manter HTML, CSS e JS separados deixa o site fácil de estudar
+           e fácil de atualizar quando chegarem dados novos.
+
+  ORDEM DAS SEÇÕES (pedida no arquivo de instruções):
+  destaque → quanto custou → o que tem hoje → impostômetro → pra onde vai
+  → obras → feiras → estação verão → vídeos → denúncia.
+
+  Nada de feira, show, vídeo ou valor é escrito aqui: tudo vem de
+  data/agenda.json e data/cidades.json, carregados pelo js/app.js.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- O que faz: adapta a página à largura do celular.
+       Por que: sem isto, o celular finge ter tela de computador. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="De Olho na PG: para onde vai o dinheiro de Praia Grande, com feiras, shows, obras e contas em linguagem simples.">
+
+  <title>De Olho na PG — Para onde vai o dinheiro de Praia Grande</title>
+
+  <!-- Favicon: o olho do logo. Evita o 404 de favicon.ico. -->
+  <link rel="icon" type="image/svg+xml" href="img/olho.svg">
+
+  <!-- Poppins nos títulos e Nunito nos textos. O preconnect só agiliza a conexão. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tabler Icons: biblioteca de ícones via CDN (sem instalar nada). -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+  <!-- Nosso CSS vem depois dos CDNs para poder sobrescrever estilos se preciso. -->
+  <link rel="stylesheet" href="css/style.css?v=36">
+</head>
+
+<body>
+  <!-- ============================================================
+        CABEÇALHO MAIOR E AZUL (igual nas duas páginas)
+       O que faz: mostra o nome "De Olho na PG" à ESQUERDA, com o olho
+                  SVG de cílios e a frase embaixo; o menu fica à direita.
+       Por que: a atualização de 21/11/2026 pediu esse layout de portal
+                de notícias (nome grande na esquerda, pílulas na direita).
+       ============================================================ -->
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+
+      <a class="logo" href="index.html" aria-label="De Olho na PG — voltar ao início">
+        <svg class="logo__olho" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+          <!-- Olho com cílios: desenho próprio do De Olho na PG -->
+          <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 30 Q32 6 58 30 Q32 46 6 30 Z"/>
+            <path d="M14 21 L9 13"/>
+            <path d="M23 15.5 L20.5 7"/>
+            <path d="M32 14 L32 5"/>
+            <path d="M41 15.5 L43.5 7"/>
+            <path d="M50 21 L55 13"/>
+          </g>
+          <circle cx="32" cy="29" r="8" fill="currentColor"/>
+          <circle cx="35" cy="26" r="2.6" fill="#2563eb"/>
+        </svg>
+        <span>De Olho na PG</span>
+      </a>
+
+      <p class="cabecalho__subtitulo">Para onde vai o dinheiro de Praia Grande</p>
+
+      <!-- Botão do menu: aparece só no celular (via CSS).
+           aria-expanded é atualizado pelo JavaScript quando o menu abre/fecha. -->
+      <button
+        class="menu-botao"
+        id="menu-botao"
+        type="button"
+        aria-label="Abrir menu"
+        aria-controls="menu-principal"
+        aria-expanded="false"
+      >
+        <i class="ti ti-menu-2" aria-hidden="true"></i>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="siga-o-dinheiro.html">Siga o dinheiro</a>
+        <a href="rastro-do-dinheiro.html">Rastro do dinheiro</a>
+        <a href="quem-cuida.html">Quem cuida da cidade</a>
+        <a href="quanto-custou.html">Quanto custou</a>
+        <a href="impostometro.html">Impostômetro</a>
+        <a href="obras.html">Obras</a>
+        <a href="feiras-e-lazer.html">Feiras e Lazer</a>
+        <a href="denuncia.html">Denúncia</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ============================================================
+         MANCHETE (estilo portal de notícias / G1)
+         O que faz: uma notícia principal grande à esquerda e cartões
+                    na lateral (rastro do dinheiro em vermelho, feira de
+                    hoje, próximo show e bairros com mais roubos).
+         Por que: pedido da Jana — a pessoa entra e vê o mais importante.
+         Os cartões "feira de hoje" e "próximo show" são montados por js/home.js.
+         ============================================================ -->
+    <section class="secao manchete" aria-labelledby="titulo-manchete">
+      <div class="container manchete__grade">
+        <a class="manchete__principal" href="siga-o-dinheiro.html">
+          <span class="manchete__chapeu">Siga o dinheiro • 2025</span>
+          <h1 class="manchete__titulo" id="titulo-manchete">R$ 2,73 bilhões entraram na Prefeitura. Em R$ 713 milhões, o morador não consegue ver o detalhe.</h1>
+          <p class="manchete__linha">Hospitais, "outros recursos" da saúde e dinheiro parado: veja de onde veio, para onde foi e onde o rastro some.</p>
+          <span class="manchete__mais">Ler a reportagem completa →</span>
+        </a>
+        <div class="manchete__lateral">
+          <a class="lado-card lado-card--vermelho" href="rastro-do-dinheiro.html">
+            <span class="lado-card__chapeu">🔎 Rastro do dinheiro</span>
+            <strong>Veja como o seu dinheiro está sendo gasto</strong>
+            <span class="lado-card__mais">Ver a animação →</span>
+          </a>
+          <a class="lado-card lado-card--verde" href="feiras-e-lazer.html" id="card-feira-hoje">
+            <span class="lado-card__chapeu">🧺 Feira hoje</span>
+            <strong id="feira-hoje-texto">Carregando…</strong>
+            <span class="lado-card__mais">Ver todas as feiras →</span>
+          </a>
+          <a class="lado-card lado-card--laranja" href="feiras-e-lazer.html#shows">
+            <span class="lado-card__chapeu">🎤 Próximo show</span>
+            <strong id="show-texto">Carregando…</strong>
+            <span class="lado-card__mais" id="show-falta"></span>
+          </a>
+          <a class="lado-card lado-card--azul" href="feiras-e-lazer.html#praias">
+            <span class="lado-card__chapeu">🏖️ Praias (CETESB)</span>
+            <strong id="praias-home-texto">Carregando…</strong>
+            <span class="lado-card__mais">Ver praia por praia →</span>
+          </a>
+          <a class="lado-card lado-card--escuro" href="#bairros">
+            <span class="lado-card__chapeu">📱 Roubos de celular</span>
+            <strong>Vila Caiçara lidera: 96 registros no 1º semestre de 2025</strong>
+            <span class="lado-card__mais">Ver os bairros no mapa →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         1. DESTAQUE NO TOPO (cara de portal de notícias)
+         O que faz: quatro cards grandes, com imagem quando existe.
+         Por que: a pessoa entra e já vê os assuntos principais da cidade.
+         O conteúdo é montado pelo JS com números do cidades.json e
+         imagens do agenda.json.
+         ============================================================ -->
+    <section class="secao secao--destaque" id="destaque" aria-labelledby="titulo-destaque">
+      <div class="container">
+        <h2 class="titulo-principal" id="titulo-destaque">O que acontece em Praia Grande</h2>
+        <p class="subtitulo">Contas, obras e o que fazer na cidade — em um só lugar.</p>
+        <div class="grade-destaques" id="grade-destaques">
+          <!-- Preenchido por js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VEJA SEU BAIRRO (mapa colorido clicável)
+         O que faz: desenha os 32 bairros oficiais. Ao tocar num bairro,
+                    mostra obras, feiras e roubos registrados daquele bairro.
+                    O botão "Ver roubos" pinta de vermelho os bairros com
+                    mais registros (dados da Secretaria de Segurança, SSP).
+         Por que: falar da cidade por bairro, como a Jana queria.
+         Dados: data/bairros.json (desenho oficial da Prefeitura),
+                cidades.json (obras) e agenda.json (feiras). js/mapa-bairros.js
+         ============================================================ -->
+    <section class="secao" id="bairros" aria-labelledby="titulo-bairros">
+      <div class="container">
+        <h2 class="titulo-secao" id="titulo-bairros">🗺️ Veja o seu bairro</h2>
+        <p>Toque no seu bairro para ver o que acontece lá.</p>
+        <div class="mapa-bairros__botoes" role="group" aria-label="Como pintar o mapa">
+          <button type="button" class="botao-ouvir ativo" data-modo="cores">🎨 Bairros</button>
+          <button type="button" class="botao-ouvir" data-modo="roubos">🚨 Ver roubos registrados</button>
+        </div>
+        <div class="mapa-bairros">
+          <div class="mapa-bairros__svg" id="mapa-bairros-svg" aria-label="Mapa dos bairros de Praia Grande"></div>
+          <aside class="mapa-bairros__info" id="mapa-bairros-info" aria-live="polite">
+            <p class="mapa-bairros__dica">👆 Escolha um bairro no mapa.</p>
+          </aside>
+        </div>
+        <p class="fonte-peq">Desenho dos bairros: arquivo oficial da Prefeitura (Portal de Dados Abertos). Roubos: Secretaria da Segurança Pública (SSP-SP), 1º semestre de 2025, compilados pelo Diário do Litoral — "bairros com mais registros", não "mais perigosos": bairro com mais movimento tende a ter mais registros.</p>
+      </div>
+    </section>
+
+    <!-- Posts públicos de moradores (Facebook) — só aparecem se houver links no agenda.json -->
+    <section class="secao" id="moradores" hidden aria-labelledby="titulo-moradores">
+      <div class="container">
+        <h2 class="titulo-secao" id="titulo-moradores">📱 Os moradores mostram</h2>
+        <p class="fonte-peq">Vídeos e fotos publicados por moradores no Facebook. O De Olho na PG não confirma os fatos mostrados.</p>
+        <div class="posts-fb" id="posts-fb"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VITRINE DA HOME: um cartão por página (como portal de notícias)
+         O que faz: mostra um resumo de cada assunto e leva para a página dele.
+         Por que: a home fica curta; quem quer saber mais clica em "Ver tudo".
+         ============================================================ -->
+    <section class="secao" id="assuntos" aria-labelledby="titulo-assuntos">
+      <div class="container">
+        <h2 class="titulo-secao" id="titulo-assuntos">Escolha o assunto</h2>
+        <!-- ============================================================
+             PRAIA GRANDE x GOVERNO FEDERAL (2025)
+             O que faz: compara o que a cidade pagou de impostos federais com
+                        o que voltou do governo federal.
+             Por que: dá o tamanho do "bolo" antes de falar das emendas.
+             ============================================================ -->
+        <div class="federal">
+          <p class="federal__titulo">Praia Grande e o governo federal em 2025</p>
+          <div class="federal__lado-a-lado">
+            <div class="federal__caixa federal__caixa--saiu">
+              <span class="federal__seta" aria-hidden="true">↑</span>
+              <p class="federal__rotulo">Saiu de Praia Grande em impostos federais</p>
+              <p class="federal__valor">R$ 780,1 milhões</p>
+              <p class="federal__explica">Imposto de Renda, INSS, PIS/Cofins e outros pagos por moradores e empresas da cidade.</p>
+              <p class="federal__fonte">Fonte: <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/dados-abertos/receitadata/arrecadacao/copy_of_arrecadacao-das-receitas-administradas-pela-rfb-por-municipio" target="_blank" rel="noopener noreferrer">Receita Federal - arrecadação por município 2025<span class="sr-only"> (abre em nova aba)</span></a></p>
+            </div>
+            <div class="federal__caixa federal__caixa--voltou">
+              <span class="federal__seta" aria-hidden="true">↓</span>
+              <p class="federal__rotulo">Voltou do governo federal para Praia Grande</p>
+              <p class="federal__valor">R$ 705,8 milhões</p>
+              <p class="federal__explica">R$ 416,5 milhões repassados à Prefeitura (inclui emendas de deputados federais) + R$ 289,2 milhões em benefícios aos moradores (Bolsa Família, BPC e outros).</p>
+              <p class="federal__fonte">Fonte: <a href="https://portaldatransparencia.gov.br/localidades/3541000-praia-grande?ano=2025" target="_blank" rel="noopener noreferrer">Portal da Transparência do Governo Federal 2025<span class="sr-only"> (abre em nova aba)</span></a></p>
+            </div>
+          </div>
+          <p class="federal__resumo">Ou seja: de cada <strong>R$ 100</strong> que a cidade mandou para Brasília, voltaram cerca de <strong>R$ 90</strong>.</p>
+          <p class="federal__nota">Emendas de deputados federais: só um deles, Alberto Mourão (hoje prefeito), indicou mais de R$ 36 milhões para Praia Grande no orçamento de 2025 (<a href="https://revistaoeste.com/politica/ex-deputado-mandou-97-das-emendas-a-cidade-onde-hoje-e-prefeito/" target="_blank" rel="noopener noreferrer">Revista Oeste, com dados apurados pelo Metrópoles<span class="sr-only"> (abre em nova aba)</span></a>). O total de todos os deputados ainda está em levantamento.</p>
+        </div>
+
+        <div class="por-morador">
+          <!-- Valor total em cima: sem ele, o "R$ 34,32" parece pouco e perde o sentido. -->
+          <p class="por-morador__rotulo">Emendas dos vereadores em 2026</p>
+          <p class="por-morador__total">R$ 12,65 milhões</p>
+          <p class="por-morador__detalhe">São 23 vereadores, e cada um escolheu para onde mandar <strong>R$ 550 mil</strong>.
+            <a class="por-morador__link" href="vereadores.html">Ver para onde cada vereador mandou →</a></p>
+          <p class="por-morador__fonte">Fonte: <a href="https://www2.praiagrande.sp.gov.br/emendas-parlamentares" target="_blank" rel="noopener noreferrer">Prefeitura de Praia Grande - Emendas Parlamentares<span class="sr-only"> (abre em nova aba)</span></a></p>
+          <hr class="por-morador__divisao">
+          <p class="por-morador__titulo">Se esse dinheiro fosse dividido entre todos os moradores…</p>
+          <div class="por-morador__numeros">
+            <div><strong>R$ 34,32</strong><span>para cada morador</span></div>
+            <div><strong>R$ 29,75</strong><span>foi para a saúde</span></div>
+            <div><strong>R$ 0,33</strong><span>foi para a segurança</span></div>
+          </div>
+          <p class="por-morador__conta">Conta: valor das emendas 2026 ÷ 368.539 moradores (<a href="https://www.ibge.gov.br/cidades-e-estados/sp/praia-grande.html" target="_blank" rel="noopener noreferrer">IBGE, estimativa 2025<span class="sr-only"> (abre em nova aba)</span></a>).</p>
+        </div>
+        <div class="vitrine">
+          <a class="vitrine__card vitrine__card--destaque" href="siga-o-dinheiro.html" style="--cor-tema:#0b1f4d"><i class="ti ti-zoom-money" aria-hidden="true"></i><strong>Siga o dinheiro</strong><span>De onde veio, para onde foi e onde o rastro some.</span><em>Ver tudo →</em></a>
+          <a class="vitrine__card" href="quanto-custou.html" style="--cor-tema:#16A34A"><i class="ti ti-coin" aria-hidden="true"></i><strong>Quanto custou?</strong><span>Natal, shows, publicidade e segurança: o que a cidade gastou.</span><em>Ver tudo →</em></a>
+          <a class="vitrine__card" href="impostometro.html" style="--cor-tema:#2563EB"><i class="ti ti-receipt-tax" aria-hidden="true"></i><strong>Impostômetro</strong><span>Quanto a cidade arrecada e para onde vai o dinheiro da saúde.</span><em>Ver tudo →</em></a>
+          <a class="vitrine__card" href="obras.html" style="--cor-tema:#EA580C"><i class="ti ti-tool" aria-hidden="true"></i><strong>Obras</strong><span>Obras em andamento, valores e bairros.</span><em>Ver tudo →</em></a>
+          <a class="vitrine__card" href="rastro-do-dinheiro.html" style="--cor-tema:#DC2626"><i class="ti ti-map-2" aria-hidden="true"></i><strong>Rastro do dinheiro</strong><span>Animação: o dinheiro que vai para Brasília e o que volta.</span><em>Ver tudo →</em></a>
+          <a class="vitrine__card" href="feiras-e-lazer.html" style="--cor-tema:#65A30D"><i class="ti ti-basket" aria-hidden="true"></i><strong>Feiras e Lazer</strong><span>Feira de hoje, artesanato e shows da Estação Verão.</span><em>Ver tudo →</em></a>
+          <a class="vitrine__card" href="quem-cuida.html" style="--cor-tema:#7C3AED"><i class="ti ti-users" aria-hidden="true"></i><strong>Quem cuida da cidade</strong><span>Prefeito, secretários, vereadores e o placar de trabalho.</span><em>Ver tudo →</em></a>
+          <a class="vitrine__card" href="denuncia.html" style="--cor-tema:#DC2626"><i class="ti ti-alert-triangle" aria-hidden="true"></i><strong>Denúncia</strong><span>Viu algo errado? Conte para a gente.</span><em>Ver tudo →</em></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       RODAPÉ COM MENU (igual em todas as páginas)
+       O que faz: repete o menu, mostra as fontes oficiais e tem o botão
+                  "Voltar ao topo".
+       Por que: a pessoa chega no fim da página e já vai para outro assunto
+                sem precisar subir tudo de novo.
+       ============================================================ -->
+  <footer class="rodape rodape--menu">
+    <div class="container rodape__grade">
+      <div class="rodape__coluna">
+        <p class="rodape__marca"><strong>De Olho na PG</strong></p>
+        <p>Para onde vai o dinheiro de Praia Grande.</p>
+        <p class="rodape__aviso">Projeto independente de transparência. Não somos ligados a nenhum partido ou político. Todos os dados vêm de fontes oficiais.</p>
+      </div>
+      <nav class="rodape__coluna" aria-label="Menu do rodapé">
+        <p class="rodape__titulo">Navegue</p>
+        <ul class="rodape__lista">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="siga-o-dinheiro.html">Siga o dinheiro</a></li>
+          <li><a href="rastro-do-dinheiro.html">Rastro do dinheiro</a></li>
+          <li><a href="quem-cuida.html">Quem cuida da cidade</a></li>
+          <li><a href="quanto-custou.html">Quanto custou</a></li>
+          <li><a href="impostometro.html">Impostômetro</a></li>
+          <li><a href="obras.html">Obras</a></li>
+          <li><a href="feiras-e-lazer.html">Feiras e Lazer</a></li>
+          <li><a href="denuncia.html">Denúncia</a></li>
+          <li><a href="vereadores.html">Vereadores (detalhes)</a></li>
+        </ul>
+      </nav>
+      <div class="rodape__coluna">
+        <p class="rodape__titulo">Fontes oficiais</p>
+        <ul class="rodape__lista">
+          <li><a href="https://transparencia.praiagrande.sp.gov.br/TDAPortalClient.aspx?417" target="_blank" rel="noopener noreferrer">Portal da Transparência de Praia Grande <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www.praiagrande.sp.leg.br/" target="_blank" rel="noopener noreferrer">Câmara Municipal de Praia Grande <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://ouvidoria.etransparencia.com.br/praiagrande.sp/wpstartpagenew.aspx" target="_blank" rel="noopener noreferrer">Pedir informação (e-SIC / Ouvidoria) <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www2.praiagrande.sp.gov.br/acompanhamento-obras" target="_blank" rel="noopener noreferrer">Acompanhamento de Obras <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container rodape__base">
+      <a href="#topo" class="botao-topo"><i class="ti ti-arrow-up" aria-hidden="true"></i> Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <!-- O script vem no fim do body: assim o HTML já existe quando o JS rodar. -->
+  <script src="js/app.js?v=36"></script>
+  <script src="js/home.js?v=36"></script>
+  <script src="js/praias.js?v=36"></script>
+  <script src="js/mapa-bairros.js?v=36"></script>
+</body>
+</html>

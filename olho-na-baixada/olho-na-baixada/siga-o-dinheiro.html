@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<!--
+  index.html - Estrutura da home do "De Olho na PG".
+
+  O que faz: define o "esqueleto" da página (cabeçalho, seções, rodapé).
+  Por que: manter HTML, CSS e JS separados deixa o site fácil de estudar
+           e fácil de atualizar quando chegarem dados novos.
+
+  ORDEM DAS SEÇÕES (pedida no arquivo de instruções):
+  destaque → quanto custou → o que tem hoje → impostômetro → pra onde vai
+  → obras → feiras → estação verão → vídeos → denúncia.
+
+  Nada de feira, show, vídeo ou valor é escrito aqui: tudo vem de
+  data/agenda.json e data/cidades.json, carregados pelo js/app.js.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- O que faz: adapta a página à largura do celular.
+       Por que: sem isto, o celular finge ter tela de computador. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="De Olho na PG: para onde vai o dinheiro de Praia Grande, com feiras, shows, obras e contas em linguagem simples.">
+
+  <title>Siga o dinheiro — De Olho na PG</title>
+
+  <!-- Favicon: o olho do logo. Evita o 404 de favicon.ico. -->
+  <link rel="icon" type="image/svg+xml" href="img/olho.svg">
+
+  <!-- Poppins nos títulos e Nunito nos textos. O preconnect só agiliza a conexão. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tabler Icons: biblioteca de ícones via CDN (sem instalar nada). -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+  <!-- Nosso CSS vem depois dos CDNs para poder sobrescrever estilos se preciso. -->
+  <link rel="stylesheet" href="css/style.css?v=36">
+</head>
+
+<body>
+  <!-- ============================================================
+        CABEÇALHO MAIOR E AZUL (igual nas duas páginas)
+       O que faz: mostra o nome "De Olho na PG" à ESQUERDA, com o olho
+                  SVG de cílios e a frase embaixo; o menu fica à direita.
+       Por que: a atualização de 21/11/2026 pediu esse layout de portal
+                de notícias (nome grande na esquerda, pílulas na direita).
+       ============================================================ -->
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+
+      <a class="logo" href="index.html" aria-label="De Olho na PG — voltar ao início">
+        <svg class="logo__olho" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+          <!-- Olho com cílios: desenho próprio do De Olho na PG -->
+          <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 30 Q32 6 58 30 Q32 46 6 30 Z"/>
+            <path d="M14 21 L9 13"/>
+            <path d="M23 15.5 L20.5 7"/>
+            <path d="M32 14 L32 5"/>
+            <path d="M41 15.5 L43.5 7"/>
+            <path d="M50 21 L55 13"/>
+          </g>
+          <circle cx="32" cy="29" r="8" fill="currentColor"/>
+          <circle cx="35" cy="26" r="2.6" fill="#2563eb"/>
+        </svg>
+        <span>De Olho na PG</span>
+      </a>
+
+      <p class="cabecalho__subtitulo">Para onde vai o dinheiro de Praia Grande</p>
+
+      <!-- Botão do menu: aparece só no celular (via CSS).
+           aria-expanded é atualizado pelo JavaScript quando o menu abre/fecha. -->
+      <button
+        class="menu-botao"
+        id="menu-botao"
+        type="button"
+        aria-label="Abrir menu"
+        aria-controls="menu-principal"
+        aria-expanded="false"
+      >
+        <i class="ti ti-menu-2" aria-hidden="true"></i>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="siga-o-dinheiro.html" aria-current="page">Siga o dinheiro</a>
+        <a href="rastro-do-dinheiro.html">Rastro do dinheiro</a>
+        <a href="quem-cuida.html">Quem cuida da cidade</a>
+        <a href="quanto-custou.html">Quanto custou</a>
+        <a href="impostometro.html">Impostômetro</a>
+        <a href="obras.html">Obras</a>
+        <a href="feiras-e-lazer.html">Feiras e Lazer</a>
+        <a href="denuncia.html">Denúncia</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ============================================================
+         SIGA O DINHEIRO (2025)
+         O que faz: mostra de onde veio o dinheiro da Prefeitura, para onde foi
+                    e onde o rastro some (caixas vermelhas).
+         Por que: é o coração do site: transparência no dinheiro público.
+         Dados: relatório oficial da própria Prefeitura entregue ao Tesouro
+                Nacional (RREO, 6º bimestre de 2025 = ano inteiro).
+         ============================================================ -->
+    <section class="secao" id="siga" aria-labelledby="titulo-siga">
+      <div class="container">
+        <h1 class="titulo-principal" id="titulo-siga">Siga o dinheiro</h1>
+        <p class="subtitulo">De onde veio, para onde foi e onde a gente ainda não consegue ver. Ano de 2025 inteiro.</p>
+        <button class="botao-ouvir" type="button" data-ouvir="siga"><i class="ti ti-volume" aria-hidden="true"></i> Ouvir</button>
+
+        <div class="fluxo">
+          <div class="fluxo__caixa fluxo__caixa--entrou">
+            <p class="fluxo__rotulo">💧 Entrou na Prefeitura</p>
+            <p class="fluxo__valor">R$ 2,73 bilhões</p>
+            <p class="fluxo__por">R$ 7.407 por morador</p>
+          </div>
+          <div class="fluxo__seta" aria-hidden="true">→</div>
+          <div class="fluxo__caixa fluxo__caixa--pago">
+            <p class="fluxo__rotulo">🧾 Foi pago</p>
+            <p class="fluxo__valor">R$ 2,32 bilhões</p>
+            <p class="fluxo__por">em salários, serviços, obras e contas</p>
+          </div>
+          <div class="fluxo__seta" aria-hidden="true">→</div>
+          <div class="fluxo__caixa fluxo__caixa--sobrou">
+            <p class="fluxo__rotulo">🏦 Não foi pago em 2025</p>
+            <p class="fluxo__valor">R$ 412 milhões</p>
+            <p class="fluxo__por">R$ 211 mi ficaram como contas a pagar depois e R$ 201 mi nem chegaram a ser usados</p>
+          </div>
+        </div>
+        <p class="fonte-peq">Fonte: <a href="https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&amp;nr_periodo=6&amp;co_tipo_demonstrativo=RREO&amp;no_anexo=RREO-Anexo%2001&amp;id_ente=3541000" target="_blank" rel="noopener noreferrer">Relatório Resumido da Execução Orçamentária de 2025, enviado pela Prefeitura ao Tesouro Nacional<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+
+        <h2 class="titulo-secao">💧 De onde veio o dinheiro</h2>
+        <ul class="origem">
+          <li><strong>R$ 1,24 bilhão</strong><span>Impostos e taxas da cidade (IPTU, ISS, ITBI e taxas)</span></li>
+          <li><strong>R$ 431 milhões</strong><span>Transferências de outras instituições públicas (aqui entra o FUNDEB, o fundo da educação)</span></li>
+          <li><strong>R$ 393 milhões</strong><span>Governo federal (SUS, educação e outros repasses)</span></li>
+          <li><strong>R$ 310 milhões</strong><span>Governo do Estado (parte do ICMS, do IPVA e convênios)</span></li>
+          <li><strong>R$ 150 milhões</strong><span>Rendimentos e patrimônio — R$ 133 milhões só de juros do dinheiro aplicado no banco</span></li>
+          <li><strong>R$ 148 milhões</strong><span>Contribuições (inclui R$ 48,7 milhões da taxa de iluminação na conta de luz)</span></li>
+          <li><strong>R$ 60 milhões</strong><span>Multas e outras receitas</span></li>
+        </ul>
+
+        <h2 class="titulo-secao">🧾 Para onde foi (gasto entregue em 2025)</h2>
+        <ul class="gastos">
+          <li class="gasto"><span class="gasto__nome">Educação</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:100.0%"></span></span><span class="gasto__valor">R$ 738,4 mi <small>(31,4%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Saúde</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:75.8%"></span></span><span class="gasto__valor">R$ 558,6 mi <small>(23,8%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Urbanismo (ruas, limpeza, obras)</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:40.4%"></span></span><span class="gasto__valor">R$ 298,4 mi <small>(12,7%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Previdência (aposentados da Prefeitura)</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:25.8%"></span></span><span class="gasto__valor">R$ 190,6 mi <small>(8,1%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Administração</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:17.5%"></span></span><span class="gasto__valor">R$ 129,2 mi <small>(5,5%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Saneamento</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:9.9%"></span></span><span class="gasto__valor">R$ 73,3 mi <small>(3,1%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Segurança pública (Guarda Municipal)</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:9.2%"></span></span><span class="gasto__valor">R$ 67,7 mi <small>(2,9%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Câmara de Vereadores</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:8.0%"></span></span><span class="gasto__valor">R$ 58,3 mi <small>(2,5%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Assistência social</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:6.1%"></span></span><span class="gasto__valor">R$ 44,9 mi <small>(1,9%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Pagamento de dívidas</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:5.4%"></span></span><span class="gasto__valor">R$ 39,5 mi <small>(1,7%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Iluminação pública (energia)</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:4.5%"></span></span><span class="gasto__valor">R$ 33,1 mi <small>(1,4%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Esporte e lazer</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:3.8%"></span></span><span class="gasto__valor">R$ 28,2 mi <small>(1,2%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Turismo</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:3.5%"></span></span><span class="gasto__valor">R$ 25,0 mi <small>(1,1%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Cultura</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:2.5%"></span></span><span class="gasto__valor">R$ 19,5 mi <small>(0,8%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Transporte</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:2.5%"></span></span><span class="gasto__valor">R$ 18,2 mi <small>(0,8%)</small></span></li>
+          <li class="gasto"><span class="gasto__nome">Outras áreas</span><span class="gasto__trilho"><span class="gasto__cheio" style="width:3.8%"></span></span><span class="gasto__valor">R$ 28,4 mi <small>(1,2%)</small></span></li>
+        </ul>
+        <p class="fonte-peq">Valores "liquidados" (serviço entregue), por área. Fonte: <a href="https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&amp;nr_periodo=6&amp;co_tipo_demonstrativo=RREO&amp;no_anexo=RREO-Anexo%2002&amp;id_ente=3541000" target="_blank" rel="noopener noreferrer">RREO 2025, Anexo 2 — despesa por função<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+
+        <h2 class="titulo-secao">🔴 Onde o rastro some</h2>
+        <p>Aqui estão os valores em que a Prefeitura mostra o total, mas <strong>não mostra o detalhe</strong>. Isso não quer dizer que algo errado aconteceu. Quer dizer que o morador não consegue conferir. Para cada caixa, fizemos (ou vamos fazer) um pedido pela Lei de Acesso à Informação.</p>
+        <div class="rastro">
+          <div class="rastro__caixa">
+            <p class="rastro__valor">R$ 370 milhões</p>
+            <p class="rastro__titulo">Hospitais e atendimento especializado</p>
+            <p>Quase 2 de cada 3 reais da saúde vão para essa área. O relatório não mostra quanto vai para cada hospital, organização social ou empresa contratada.</p>
+          </div>
+          <div class="rastro__caixa">
+            <p class="rastro__valor">R$ 142 milhões</p>
+            <p class="rastro__titulo">"Outros recursos" da saúde</p>
+            <p>No Relatório Anual da Saúde de 2025, 25% do dinheiro aparece como "outros recursos destinados à saúde", sem dizer de onde veio.</p>
+          </div>
+          <div class="rastro__caixa">
+            <p class="rastro__valor">R$ 201 milhões</p>
+            <p class="rastro__titulo">Dinheiro que entrou e não foi usado</p>
+            <p>A Prefeitura recebeu mais do que gastou. Junto com isso, ganhou R$ 133 milhões de juros com dinheiro aplicado. Onde esse dinheiro está guardado, e para quê?</p>
+          </div>
+          <div class="rastro__caixa">
+            <p class="rastro__valor">Não divulgado</p>
+            <p class="rastro__titulo">Publicidade e Estação Verão</p>
+            <p>Na área "Comunicação Social" foram reservados R$ 2,08 milhões, mas só R$ 161 mil aparecem como entregues. O valor pago a TVs, jornais e portais e o custo público dos shows não estão detalhados.</p>
+          </div>
+        </div>
+
+        <div class="caixa-info">
+          <p><strong>Curiosidade:</strong> a Prefeitura gastou <strong>R$ 67,7 milhões</strong> com segurança pública (Guarda Municipal) em 2025, enquanto as emendas dos vereadores mandaram só R$ 120 mil para segurança em 2026. Ou seja: a segurança da cidade depende mais do orçamento da Prefeitura do que das emendas.</p>
+          <p><strong>Como ler:</strong> "entregue" (liquidado) é quando o serviço ou a compra chegou. Pode ainda faltar pagar. Os valores são do ano de 2025 inteiro, informados pela própria Prefeitura.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       RODAPÉ COM MENU (igual em todas as páginas)
+       O que faz: repete o menu, mostra as fontes oficiais e tem o botão
+                  "Voltar ao topo".
+       Por que: a pessoa chega no fim da página e já vai para outro assunto
+                sem precisar subir tudo de novo.
+       ============================================================ -->
+  <footer class="rodape rodape--menu">
+    <div class="container rodape__grade">
+      <div class="rodape__coluna">
+        <p class="rodape__marca"><strong>De Olho na PG</strong></p>
+        <p>Para onde vai o dinheiro de Praia Grande.</p>
+        <p class="rodape__aviso">Projeto independente de transparência. Não somos ligados a nenhum partido ou político. Todos os dados vêm de fontes oficiais.</p>
+      </div>
+      <nav class="rodape__coluna" aria-label="Menu do rodapé">
+        <p class="rodape__titulo">Navegue</p>
+        <ul class="rodape__lista">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="siga-o-dinheiro.html">Siga o dinheiro</a></li>
+          <li><a href="rastro-do-dinheiro.html">Rastro do dinheiro</a></li>
+          <li><a href="quem-cuida.html">Quem cuida da cidade</a></li>
+          <li><a href="quanto-custou.html">Quanto custou</a></li>
+          <li><a href="impostometro.html">Impostômetro</a></li>
+          <li><a href="obras.html">Obras</a></li>
+          <li><a href="feiras-e-lazer.html">Feiras e Lazer</a></li>
+          <li><a href="denuncia.html">Denúncia</a></li>
+          <li><a href="vereadores.html">Vereadores (detalhes)</a></li>
+        </ul>
+      </nav>
+      <div class="rodape__coluna">
+        <p class="rodape__titulo">Fontes oficiais</p>
+        <ul class="rodape__lista">
+          <li><a href="https://transparencia.praiagrande.sp.gov.br/TDAPortalClient.aspx?417" target="_blank" rel="noopener noreferrer">Portal da Transparência de Praia Grande <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www.praiagrande.sp.leg.br/" target="_blank" rel="noopener noreferrer">Câmara Municipal de Praia Grande <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://ouvidoria.etransparencia.com.br/praiagrande.sp/wpstartpagenew.aspx" target="_blank" rel="noopener noreferrer">Pedir informação (e-SIC / Ouvidoria) <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www2.praiagrande.sp.gov.br/acompanhamento-obras" target="_blank" rel="noopener noreferrer">Acompanhamento de Obras <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container rodape__base">
+      <a href="#topo" class="botao-topo"><i class="ti ti-arrow-up" aria-hidden="true"></i> Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <!-- O script vem no fim do body: assim o HTML já existe quando o JS rodar. -->
+  <script src="js/app.js?v=36"></script>
+
+  <!-- Botão "Ouvir": lê o resumo em voz alta (português do Brasil). -->
+  <script>
+    (function () {
+      var botao = document.querySelector('[data-ouvir="siga"]');
+      if (!botao || !("speechSynthesis" in window)) { if (botao) botao.hidden = true; return; }
+      var texto = "Siga o dinheiro. Em 2025 entraram na Prefeitura de Praia Grande 2 bilhões e 730 milhões de reais. Foram pagos 2 bilhões e 320 milhões. A maior parte foi para educação e saúde. Em alguns valores a Prefeitura não mostra o detalhe, como 370 milhões dos hospitais e 142 milhões de outros recursos da saúde.";
+      botao.addEventListener("click", function () {
+        speechSynthesis.cancel();
+        var fala = new SpeechSynthesisUtterance(texto);
+        fala.lang = "pt-BR";
+        speechSynthesis.speak(fala);
+      });
+    })();
+  </script>
+</body>
+</html>

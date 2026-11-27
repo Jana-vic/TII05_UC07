@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<!--
+  index.html - Estrutura da home do "De Olho na PG".
+
+  O que faz: define o "esqueleto" da página (cabeçalho, seções, rodapé).
+  Por que: manter HTML, CSS e JS separados deixa o site fácil de estudar
+           e fácil de atualizar quando chegarem dados novos.
+
+  ORDEM DAS SEÇÕES (pedida no arquivo de instruções):
+  destaque → quanto custou → o que tem hoje → impostômetro → pra onde vai
+  → obras → feiras → estação verão → vídeos → denúncia.
+
+  Nada de feira, show, vídeo ou valor é escrito aqui: tudo vem de
+  data/agenda.json e data/cidades.json, carregados pelo js/app.js.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- O que faz: adapta a página à largura do celular.
+       Por que: sem isto, o celular finge ter tela de computador. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="De Olho na PG: para onde vai o dinheiro de Praia Grande, com feiras, shows, obras e contas em linguagem simples.">
+
+  <title>Rastro do dinheiro — De Olho na PG</title>
+
+  <!-- Favicon: o olho do logo. Evita o 404 de favicon.ico. -->
+  <link rel="icon" type="image/svg+xml" href="img/olho.svg">
+
+  <!-- Poppins nos títulos e Nunito nos textos. O preconnect só agiliza a conexão. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tabler Icons: biblioteca de ícones via CDN (sem instalar nada). -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+  <!-- Nosso CSS vem depois dos CDNs para poder sobrescrever estilos se preciso. -->
+  <link rel="stylesheet" href="css/style.css?v=30">
+</head>
+
+<body>
+  <!-- ============================================================
+        CABEÇALHO MAIOR E AZUL (igual nas duas páginas)
+       O que faz: mostra o nome "De Olho na PG" à ESQUERDA, com o olho
+                  SVG de cílios e a frase embaixo; o menu fica à direita.
+       Por que: a atualização de 21/11/2026 pediu esse layout de portal
+                de notícias (nome grande na esquerda, pílulas na direita).
+       ============================================================ -->
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+
+      <a class="logo" href="index.html" aria-label="De Olho na PG — voltar ao início">
+        <svg class="logo__olho" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+          <!-- Olho com cílios: desenho próprio do De Olho na PG -->
+          <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 30 Q32 6 58 30 Q32 46 6 30 Z"/>
+            <path d="M14 21 L9 13"/>
+            <path d="M23 15.5 L20.5 7"/>
+            <path d="M32 14 L32 5"/>
+            <path d="M41 15.5 L43.5 7"/>
+            <path d="M50 21 L55 13"/>
+          </g>
+          <circle cx="32" cy="29" r="8" fill="currentColor"/>
+          <circle cx="35" cy="26" r="2.6" fill="#2563eb"/>
+        </svg>
+        <span>De Olho na PG</span>
+      </a>
+
+      <p class="cabecalho__subtitulo">Para onde vai o dinheiro de Praia Grande</p>
+
+      <!-- Botão do menu: aparece só no celular (via CSS).
+           aria-expanded é atualizado pelo JavaScript quando o menu abre/fecha. -->
+      <button
+        class="menu-botao"
+        id="menu-botao"
+        type="button"
+        aria-label="Abrir menu"
+        aria-controls="menu-principal"
+        aria-expanded="false"
+      >
+        <i class="ti ti-menu-2" aria-hidden="true"></i>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="siga-o-dinheiro.html">Siga o dinheiro</a>
+        <a href="rastro-do-dinheiro.html" aria-current="page">Rastro do dinheiro</a>
+        <a href="quem-cuida.html">Quem cuida da cidade</a>
+        <a href="quanto-custou.html">Quanto custou</a>
+        <a href="hoje.html">O que tem hoje</a>
+        <a href="impostometro.html">Impostômetro</a>
+        <a href="obras.html">Obras</a>
+        <a href="feiras-e-lazer.html">Feiras e Lazer</a>
+        <a href="denuncia.html">Denúncia</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ============================================================
+         RASTRO DO DINHEIRO (animação)
+         O que faz: mapa do Brasil com Brasília, o Estado de SP e Praia Grande.
+                    Bolinhas de dinheiro saem e voltam, passo a passo, com o
+                    valor bem grande do lado. Onde não sabemos o destino,
+                    aparece um "?" vermelho.
+         Por que: ideia da Jana — qualquer pessoa entende vendo o caminho.
+         Dados: Receita Federal 2025, Portal da Transparência 2025 e RREO 2025.
+         ============================================================ -->
+    <section class="secao" id="rastro" aria-labelledby="titulo-rastro">
+      <div class="container">
+        <h1 class="titulo-principal" id="titulo-rastro">Rastro do dinheiro</h1>
+        <p class="subtitulo">Veja o caminho do dinheiro de Praia Grande: o que vai para Brasília, o que volta e onde a gente perde o rastro. Ano de 2025.</p>
+
+        <div class="rastro-anim">
+          <div class="rastro-anim__mapa">
+            <svg viewBox="0 0 600 580" role="img" aria-labelledby="mapa-titulo mapa-desc">
+              <title id="mapa-titulo">Mapa do caminho do dinheiro</title>
+              <desc id="mapa-desc">Mapa simplificado do Brasil com Brasília, o Estado de São Paulo e Praia Grande. Setas mostram o dinheiro indo e voltando.</desc>
+              <polygon class="mapa__brasil" points="327.6,23.8 350.0,58.8 364.0,86.8 379.4,92.4 425.6,106.4 464.8,124.6 504.0,134.4 529.2,152.6 557.2,161.0 562.8,184.8 557.2,215.6 532.0,238.0 511.0,266.0 504.0,301.0 495.6,338.8 487.2,371.0 476.0,392.0 445.2,406.0 424.2,411.6 400.4,420.0 378.0,439.6 369.6,455.0 369.6,483.0 352.8,495.6 336.0,518.0 317.8,537.6 302.4,555.8 273.0,518.0 243.6,506.8 266.0,476.0 285.6,442.4 289.8,420.0 271.6,399.0 239.4,393.4 236.6,366.8 245.0,338.8 233.8,312.2 207.2,294.0 203.0,275.8 182.0,266.0 154.0,259.0 135.8,238.0 117.6,222.6 70.0,238.0 36.4,224.0 16.8,186.2 28.0,154.0 70.0,142.8 77.0,105.0 72.8,70.0 112.0,56.0 147.0,28.0 182.0,26.6 200.2,11.2 212.8,28.0 245.0,56.0 273.0,51.8 294.0,53.2"/>
+              <polygon class="mapa__sp" points="306.6,399.0 336.0,364.0 357.0,362.6 385.0,364.0 394.8,385.0 420.0,397.6 431.2,406.0 414.4,417.2 400.4,420.0 379.4,435.4 369.6,434.0 359.8,428.4 351.4,408.8 329.0,400.4"/>
+          <path id="cam-pg-bsb" class="mapa__caminho mapa__caminho--pg-bsb" d="M400.4,420.0 Q449.9,362.6 379.4,305.2"/>
+          <path id="cam-bsb-pg" class="mapa__caminho mapa__caminho--bsb-pg" d="M379.4,305.2 Q279.9,372.6 400.4,420.0"/>
+          <path id="cam-pg-sp" class="mapa__caminho mapa__caminho--pg-sp" d="M400.4,420.0 Q395.0,438.1 369.6,396.2"/>
+          <path id="cam-sp-pg" class="mapa__caminho mapa__caminho--sp-pg" d="M369.6,396.2 Q380.0,373.1 400.4,420.0"/>
+          <path id="cam-emendas" class="mapa__caminho mapa__caminho--emendas" d="M379.4,305.2 Q349.9,352.6 400.4,420.0"/>
+              <circle id="moeda" class="mapa__moeda" r="11" cx="-50" cy="-50"/>
+              <text id="moeda-txt" class="mapa__moeda-txt" x="-50" y="-50" text-anchor="middle" dominant-baseline="central">R$</text>
+              <g class="mapa__ponto"><circle cx="379.4" cy="305.2" r="9"/><text x="393.4" y="299.2">Brasília</text><text class="mapa__sub" x="393.4" y="315.2">Governo federal</text></g>
+              <g class="mapa__ponto mapa__ponto--sp"><circle cx="369.6" cy="396.2" r="8"/><text x="265.6" y="384.2">Estado de SP</text></g>
+              <g class="mapa__ponto mapa__ponto--pg"><circle cx="400.4" cy="420.0" r="11"/><text x="416.4" y="426.0">Praia Grande</text></g>
+              <g id="interrogacao" class="mapa__interrogacao" opacity="0"><circle cx="470.4" cy="480.0" r="38"/><text x="470.4" y="482.0" text-anchor="middle" dominant-baseline="central">?</text></g>
+            </svg>
+          </div>
+
+          <div class="rastro-anim__painel" aria-live="polite">
+            <p class="rastro-anim__passo" id="passo-num">Passo 1 de 6</p>
+            <p class="rastro-anim__titulo" id="passo-titulo"></p>
+            <p class="rastro-anim__valor" id="passo-valor"></p>
+            <p class="rastro-anim__texto" id="passo-texto"></p>
+            <p class="rastro-anim__fonte" id="passo-fonte"></p>
+            <div class="rastro-anim__botoes">
+              <button type="button" class="botao-ouvir" id="btn-anterior">← Voltar</button>
+              <button type="button" class="botao-ouvir" id="btn-play">⏸ Pausar</button>
+              <button type="button" class="botao-ouvir" id="btn-proximo">Avançar →</button>
+              <button type="button" class="botao-ouvir" id="btn-ouvir"><i class="ti ti-volume" aria-hidden="true"></i> Ouvir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rastro-resumo">
+          <div class="rastro-resumo__item rastro-resumo__item--saiu"><span>Saiu para Brasília</span><strong>R$ 780,1 mi</strong></div>
+          <div class="rastro-resumo__item rastro-resumo__item--voltou"><span>Voltou de Brasília</span><strong>R$ 705,8 mi</strong></div>
+          <div class="rastro-resumo__item rastro-resumo__item--voltou"><span>Veio do Estado</span><strong>R$ 309,8 mi</strong></div>
+          <div class="rastro-resumo__item rastro-resumo__item--duvida"><span>Sem detalhe / não usado</span><strong>? R$ 713 mi</strong></div>
+        </div>
+        <p class="fonte-peq">O "? R$ 713 mi" soma três valores de 2025 em que a Prefeitura mostra o total mas não o detalhe: R$ 370 mi dos hospitais, R$ 142 mi de "outros recursos" da saúde e R$ 201 mi que entraram e não foram usados. Isso não quer dizer que o dinheiro sumiu: quer dizer que o morador não consegue conferir. Veja os detalhes em <a href="siga-o-dinheiro.html">Siga o dinheiro</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       RODAPÉ COM MENU (igual em todas as páginas)
+       O que faz: repete o menu, mostra as fontes oficiais e tem o botão
+                  "Voltar ao topo".
+       Por que: a pessoa chega no fim da página e já vai para outro assunto
+                sem precisar subir tudo de novo.
+       ============================================================ -->
+  <footer class="rodape rodape--menu">
+    <div class="container rodape__grade">
+      <div class="rodape__coluna">
+        <p class="rodape__marca"><strong>De Olho na PG</strong></p>
+        <p>Para onde vai o dinheiro de Praia Grande.</p>
+        <p class="rodape__aviso">Projeto independente de transparência. Não somos ligados a nenhum partido ou político. Todos os dados vêm de fontes oficiais.</p>
+      </div>
+      <nav class="rodape__coluna" aria-label="Menu do rodapé">
+        <p class="rodape__titulo">Navegue</p>
+        <ul class="rodape__lista">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="siga-o-dinheiro.html">Siga o dinheiro</a></li>
+          <li><a href="rastro-do-dinheiro.html">Rastro do dinheiro</a></li>
+          <li><a href="quem-cuida.html">Quem cuida da cidade</a></li>
+          <li><a href="quanto-custou.html">Quanto custou</a></li>
+          <li><a href="hoje.html">O que tem hoje</a></li>
+          <li><a href="impostometro.html">Impostômetro</a></li>
+          <li><a href="obras.html">Obras</a></li>
+          <li><a href="feiras-e-lazer.html">Feiras e Lazer</a></li>
+          <li><a href="denuncia.html">Denúncia</a></li>
+          <li><a href="vereadores.html">Vereadores (detalhes)</a></li>
+        </ul>
+      </nav>
+      <div class="rodape__coluna">
+        <p class="rodape__titulo">Fontes oficiais</p>
+        <ul class="rodape__lista">
+          <li><a href="https://transparencia.praiagrande.sp.gov.br/TDAPortalClient.aspx?417" target="_blank" rel="noopener noreferrer">Portal da Transparência de Praia Grande <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www.praiagrande.sp.leg.br/" target="_blank" rel="noopener noreferrer">Câmara Municipal de Praia Grande <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://ouvidoria.etransparencia.com.br/praiagrande.sp/wpstartpagenew.aspx" target="_blank" rel="noopener noreferrer">Pedir informação (e-SIC / Ouvidoria) <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www2.praiagrande.sp.gov.br/acompanhamento-obras" target="_blank" rel="noopener noreferrer">Acompanhamento de Obras <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container rodape__base">
+      <a href="#topo" class="botao-topo"><i class="ti ti-arrow-up" aria-hidden="true"></i> Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <!-- O script vem no fim do body: assim o HTML já existe quando o JS rodar. -->
+  <script src="js/app.js?v=30"></script>
+
+
+  <!-- ============================================================
+       ANIMAÇÃO DO RASTRO
+       O que faz: a "moeda" percorre cada caminho do mapa, um passo por vez,
+                  e o painel mostra o valor grande e a fonte.
+       Por que: ver o dinheiro andando é mais fácil do que ler tabela.
+       Sem animação se a pessoa pediu "reduzir movimento" no aparelho.
+       ============================================================ -->
+  <script>
+  (function () {
+    var PASSOS = [
+      { cam: "pg-bsb", cor: "#dc2626", titulo: "Praia Grande manda para Brasília", valor: "R$ 780,1 milhões",
+        texto: "É o que moradores e empresas da cidade pagaram de impostos federais em 2025: Imposto de Renda, INSS, PIS/Cofins e outros.",
+        fonte: ["Receita Federal — arrecadação por município 2025", "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/dados-abertos/receitadata/arrecadacao/copy_of_arrecadacao-das-receitas-administradas-pela-rfb-por-municipio"] },
+      { cam: "bsb-pg", cor: "#16a34a", titulo: "Brasília devolve para Praia Grande", valor: "R$ 705,8 milhões",
+        texto: "R$ 416,5 milhões foram repassados para a Prefeitura e R$ 289,2 milhões chegaram direto aos moradores (Bolsa Família, BPC e outros). De cada R$ 100 que saíram, voltaram cerca de R$ 90.",
+        fonte: ["Portal da Transparência do Governo Federal 2025", "https://portaldatransparencia.gov.br/localidades/3541000-praia-grande?ano=2025"] },
+      { cam: "emendas", cor: "#f59e0b", titulo: "Emendas de deputados federais", valor: "+ de R$ 36 milhões",
+        texto: "Esse dinheiro já está dentro do que voltou de Brasília. Só um deputado, Alberto Mourão (hoje prefeito), indicou mais de R$ 36 milhões para a cidade no orçamento de 2025. O total de todos os deputados ainda está em levantamento.",
+        fonte: ["Revista Oeste, com dados apurados pelo Metrópoles", "https://revistaoeste.com/politica/ex-deputado-mandou-97-das-emendas-a-cidade-onde-hoje-e-prefeito/"] },
+      { cam: "sp-pg", cor: "#16a34a", titulo: "O Estado de SP repassa para Praia Grande", valor: "R$ 309,8 milhões",
+        texto: "É a parte da cidade no ICMS, no IPVA e em convênios do Governo do Estado em 2025.",
+        fonte: ["Relatório da Prefeitura ao Tesouro Nacional (RREO 2025)", "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2001&id_ente=3541000"] },
+      { cam: null, cor: "#2563eb", titulo: "Dentro da Prefeitura", valor: "R$ 2,73 bilhões",
+        texto: "Somando os impostos da cidade, o que veio de Brasília, do Estado e do FUNDEB, entraram R$ 2,73 bilhões na Prefeitura em 2025. Foram pagos R$ 2,32 bilhões. Os vereadores ainda indicaram R$ 12,65 milhões em emendas em 2026.",
+        fonte: ["Relatório da Prefeitura ao Tesouro Nacional (RREO 2025)", "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2001&id_ente=3541000"] },
+      { cam: null, cor: "#b91c1c", duvida: true, titulo: "Onde a gente perde o rastro", valor: "? R$ 713 milhões",
+        texto: "R$ 370 milhões dos hospitais sem dizer quem recebeu, R$ 142 milhões de \"outros recursos\" da saúde sem origem, e R$ 201 milhões que entraram e não foram usados. Não quer dizer que sumiu: quer dizer que o morador não consegue conferir. Por isso pedimos as informações pela Lei de Acesso à Informação.",
+        fonte: ["Veja o detalhe na página Siga o dinheiro", "siga-o-dinheiro.html"] }
+    ];
+    var reduzir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var moeda = document.getElementById("moeda"), moedaTxt = document.getElementById("moeda-txt");
+    var interro = document.getElementById("interrogacao");
+    var el = function (id) { return document.getElementById(id); };
+    var atual = 0, tocando = !reduzir, timer = null, raf = null;
+
+    function moverMoeda(cam, cor, aoFim) {
+      cancelAnimationFrame(raf);
+      document.querySelectorAll(".mapa__caminho").forEach(function (p) { p.classList.remove("ativo"); });
+      if (!cam) { moeda.setAttribute("cx", -50); moedaTxt.setAttribute("x", -50); aoFim && aoFim(); return; }
+      var path = el("cam-" + cam); path.classList.add("ativo"); path.style.stroke = cor;
+      moeda.style.fill = cor;
+      var total = path.getTotalLength(), dur = reduzir ? 1 : 2200, t0 = null;
+      function quadro(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / dur), pt = path.getPointAtLength(total * k);
+        moeda.setAttribute("cx", pt.x); moeda.setAttribute("cy", pt.y);
+        moedaTxt.setAttribute("x", pt.x); moedaTxt.setAttribute("y", pt.y);
+        if (k < 1) raf = requestAnimationFrame(quadro); else aoFim && aoFim();
+      }
+      raf = requestAnimationFrame(quadro);
+    }
+
+    function mostrar(i) {
+      atual = (i + PASSOS.length) % PASSOS.length;
+      var p = PASSOS[atual];
+      el("passo-num").textContent = "Passo " + (atual + 1) + " de " + PASSOS.length;
+      el("passo-titulo").textContent = p.titulo;
+      el("passo-valor").textContent = p.valor;
+      el("passo-valor").style.color = p.cor;
+      el("passo-texto").textContent = p.texto;
+      var f = el("passo-fonte"); f.textContent = "Fonte: ";
+      var a = document.createElement("a"); a.href = p.fonte[1]; a.textContent = p.fonte[0];
+      if (/^https:/.test(p.fonte[1])) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      f.appendChild(a);
+      interro.setAttribute("opacity", p.duvida ? "1" : "0");
+      interro.classList.toggle("pulsar", !!p.duvida && !reduzir);
+      el("passo-valor").classList.toggle("duvida", !!p.duvida);
+      clearTimeout(timer);
+      moverMoeda(p.cam, p.cor, function () {
+        if (tocando) timer = setTimeout(function () { mostrar(atual + 1); }, p.cam ? 3500 : 6000);
+      });
+    }
+
+    el("btn-proximo").addEventListener("click", function () { mostrar(atual + 1); });
+    el("btn-anterior").addEventListener("click", function () { mostrar(atual - 1); });
+    el("btn-play").addEventListener("click", function () {
+      tocando = !tocando; this.textContent = tocando ? "⏸ Pausar" : "▶ Tocar";
+      if (tocando) mostrar(atual + 1); else clearTimeout(timer);
+    });
+    if (!tocando) el("btn-play").textContent = "▶ Tocar";
+    var ouvir = el("btn-ouvir");
+    if (!("speechSynthesis" in window)) ouvir.hidden = true;
+    else ouvir.addEventListener("click", function () {
+      var p = PASSOS[atual]; speechSynthesis.cancel();
+      var fala = new SpeechSynthesisUtterance(p.titulo + ". " + p.valor.replace("?", "") + ". " + p.texto);
+      fala.lang = "pt-BR"; speechSynthesis.speak(fala);
+    });
+    mostrar(0);
+  })();
+  </script>
+</body>
+</html>

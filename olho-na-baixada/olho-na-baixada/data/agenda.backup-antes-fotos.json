@@ -1,0 +1,251 @@
+{
+  "_LEIA_PRIMEIRO_CODEX": {
+    "QUEM_SOU_EU": "Recado para o Codex. Não mostre este bloco na página.",
+    "OBJETIVO": "A home do 'De Olho na PG' deve ser o lugar onde o morador de Praia Grande acha TUDO da cidade: o que está acontecendo (notícias, vídeos, obras), o que fazer (feiras, shows) e para onde vai o dinheiro público. Fiscalização + utilidade no dia a dia. Quem vem ver a feira acaba vendo as contas.",
+    "PUBLICO": "Qualquer morador, leia bem ou não, quase sempre no celular. Frases curtas, ícones grandes, cores por assunto, botão 'Ouvir'.",
+    "TOM": "Cara de portal de notícias local: chamativo, com imagens e manchetes, mas sempre com fatos e fonte. Sem adjetivos sobre políticos.",
+    "AVISOS_SOBRE_OS_DADOS": [
+      "Feiras livres: a lista veio de sites de guia da cidade e de notícias da Prefeitura. Mostre o aviso 'Horários e locais podem mudar. Confirme com a Prefeitura.' e o link fonte_oficial_para_conferir.",
+      "Shows: as datas vieram de notícias. Mostre o link do site oficial do evento.",
+      "Imagens das obras: são da Prefeitura. Sempre mostre o crédito 'Foto: Prefeitura de Praia Grande' embaixo da imagem.",
+      "Vídeos: use SOMENTE o player oficial de incorporação (iframe do YouTube, ou embed oficial do Instagram/TikTok). Nunca baixar e hospedar vídeo de outra pessoa. Sempre mostrar o nome do canal/autor e o link original."
+    ],
+    "REGRA_DOS_GASTOS": "A seção 'Quanto custou?' é a mais importante da home: ela liga a festa ao dinheiro. Cada evento mostra o valor gasto SÓ quando tiver fonte (campo fonte_link). Se o valor ainda não foi divulgado, mostre o selo amarelo 'Valor não divulgado pela Prefeitura — pedimos via Lei de Acesso à Informação' em vez de um número. Nunca invente valor."
+  },
+  "feiras_livres": {
+    "horario": "das 6h às 13h (aproximadamente)",
+    "fonte_oficial_para_conferir": "https://www.praiagrande.sp.gov.br",
+    "dias": {
+      "terca": [
+        {
+          "bairro": "Sítio do Campo",
+          "local": "Espaço Tude Bastos – Rua Prof. Olavo Paula Borges"
+        },
+        {
+          "bairro": "Solemar",
+          "local": "Rua Júlio Secco de Carvalho"
+        },
+        {
+          "bairro": "Antártica (Vila São Jorge)",
+          "local": "Espaço São Jorge – Av. João Batista de Siqueira"
+        },
+        {
+          "bairro": "Maracanã",
+          "local": "Rua Paulino Borrelli"
+        }
+      ],
+      "quarta": [
+        {
+          "bairro": "Canto do Forte",
+          "local": "Av. Marechal Maurício José Cardoso"
+        },
+        {
+          "bairro": "Tupi",
+          "local": "Rua Guaicurus"
+        },
+        {
+          "bairro": "Mirim",
+          "local": "Rua Martiniano José das Neves"
+        }
+      ],
+      "quinta": [
+        {
+          "bairro": "Quietude",
+          "local": "Espaço Alvorada – Rua Álvaro Silva Junior"
+        },
+        {
+          "bairro": "Samambaia",
+          "local": "Espaço Samambaia – Rua dos Ipês"
+        },
+        {
+          "bairro": "Princesa",
+          "local": "Rua Filomena Diniz Bernardes"
+        }
+      ],
+      "sexta": [
+        {
+          "bairro": "Canto do Forte",
+          "local": "Espaço Xixová – Rua Xixová"
+        },
+        {
+          "bairro": "Guilhermina",
+          "local": "Rua Argentina"
+        },
+        {
+          "bairro": "Vila Sônia",
+          "local": "Espaço Vila Sônia – Rua Arnaldo Augusto Baptista"
+        }
+      ],
+      "sabado": [
+        {
+          "bairro": "Boqueirão",
+          "local": "Rua Emancipador Paulo Fefin"
+        },
+        {
+          "bairro": "Mirim",
+          "local": "Espaço Piaçabuçu – Rua José Borges Neto"
+        },
+        {
+          "bairro": "Real",
+          "local": "Rua Azaléia"
+        },
+        {
+          "bairro": "Caieiras",
+          "local": "Rua Nancyr Feliciano de Oliveira"
+        }
+      ],
+      "domingo": [
+        {
+          "bairro": "Sítio do Campo (Tude Bastos)",
+          "local": "Av. Irmãos Adorno"
+        }
+      ]
+    },
+    "como_mostrar": "Destaque automático 'Feiras de HOJE' (usar new Date().getDay()). Abaixo, abas ou botões com os dias da semana. Cada feira com botão 'Como chegar' (link do Google Maps com local + bairro + 'Praia Grande SP')."
+  },
+  "feiras_artesanato": {
+    "fixas": [
+      {
+        "nome": "Feira de Artesanato da Guilhermina",
+        "local": "Praça Portugal – Guilhermina"
+      },
+      {
+        "nome": "Feira de Artesanato do Ocian",
+        "local": "Praça Dr. Roberto Andraus – Ocian"
+      },
+      {
+        "nome": "Feira de Artesanato do Caiçara",
+        "local": "Praça Nossa Senhora de Fátima – Caiçara"
+      }
+    ],
+    "horario_temporada": "Na temporada de verão funcionam todos os dias, das 16h às 23h, até o fim do Carnaval. Entrada gratuita.",
+    "horario_resto_do_ano": "Conferir com a Prefeitura (normalmente fins de semana).",
+    "itinerante": "Feira de Artesanato Itinerante: em geral aos domingos, das 11h às 17h, cada vez num lugar (Portinho, orla, parques). Acompanhar as notícias da Prefeitura.",
+    "como_mostrar": "Cards com ícone de artesanato, nome, local, horário e botão 'Como chegar'."
+  },
+  "estacao_verao_2027": {
+    "nome": "Estação Verão 2027",
+    "local_shows": "Kartódromo Municipal de Praia Grande",
+    "periodo_programacao": "18/12/2026 a 09/02/2027 (arenas na orla); shows principais em janeiro",
+    "site_oficial": "https://estacaoveraopg.com.br",
+    "ingresso_social": "Pista com ingresso social de R$ 20 (inteira) e R$ 10 (meia), segundo a organização.",
+    "shows": [
+      {
+        "data": "2027-01-02",
+        "artistas": [
+          "Ana Castela"
+        ]
+      },
+      {
+        "data": "2027-01-15",
+        "artistas": [
+          "Matuê"
+        ]
+      },
+      {
+        "data": "2027-01-16",
+        "artistas": [
+          "Ivete Sangalo",
+          "Pabllo Vittar"
+        ]
+      },
+      {
+        "data": "2027-01-22",
+        "artistas": [
+          "Marina Sena",
+          "Pedro Sampaio"
+        ]
+      },
+      {
+        "data": "2027-01-23",
+        "artistas": [
+          "Zezé Di Camargo",
+          "Jorge & Mateus"
+        ]
+      },
+      {
+        "data": "2027-01-29",
+        "artistas": [
+          "Vanessa da Mata",
+          "Dominguinho"
+        ]
+      },
+      {
+        "data": "2027-01-30",
+        "artistas": [
+          "Cê Tá Doido"
+        ]
+      }
+    ],
+    "obs": "Foram anunciadas 23 atrações; esta lista tem as datas encontradas em notícias. Alok, Jota Quest e Thiaguinho foram anunciados sem data. Conferir a agenda completa no site oficial.",
+    "como_mostrar": "Calendário em cards (data grande + artistas), com contagem regressiva para o próximo show. Shows que já passaram ficam acinzentados. Botão 'Ver ingressos no site oficial'. NÃO usar fotos dos artistas (direito de imagem): usar ícone de microfone/palco e cores fortes."
+  },
+  "imagens_obras": [
+    {
+      "obra": "Microdrenagem e pavimento – Sítio do Campo",
+      "url": "https://www2.praiagrande.sp.gov.br/files/obras/sitio_do_campo/Imagem9.jpg",
+      "credito": "Foto: Prefeitura de Praia Grande",
+      "link_obra": "https://www2.praiagrande.sp.gov.br/acompanhamento-obras/detalhes/1"
+    }
+  ],
+  "videos": {
+    "explicacao": "Lista que a Jana vai preencher com vídeos que ela encontrar. Formato abaixo. Se a lista estiver vazia, mostrar card 'Em breve: vídeos sobre Praia Grande'.",
+    "lista": [],
+    "modelo_de_item": {
+      "titulo": "Título curto",
+      "autor": "Nome do canal ou perfil",
+      "plataforma": "youtube",
+      "id_ou_link": "ID do vídeo no YouTube (ex.: dQw4w9WgXcQ) ou link oficial do post",
+      "data": "AAAA-MM-DD",
+      "tema": "obras | saude | vereadores | eventos | cidade"
+    }
+  },
+  "quanto_custou": {
+    "explicacao": "Festas e eventos são bons, mas são pagos com o nosso dinheiro. Aqui mostramos quanto custou cada um.",
+    "itens": [
+      {
+        "id": "natal",
+        "titulo": "Decoração de Natal",
+        "icone": "ti-christmas-tree",
+        "cor": "#16A34A",
+        "imagem": "",
+        "credito_imagem": "",
+        "valor": 2378000,
+        "ano": null,
+        "texto": "Segundo a Gazeta SP, a decoração de Natal de Praia Grande custou R$ 2,378 milhões, mais do que as outras 8 cidades da Baixada juntas. Em Santos, no mesmo ano, foram R$ 722 mil.",
+        "aviso": "Ano não informado na matéria. Pedimos o valor oficial de 2026 à Prefeitura.",
+        "fonte_nome": "Gazeta SP",
+        "fonte_link": "https://www.gazetasp.com.br/cotidiano/praia-grande-gasta-mais-de-rs-2-milhoes-com-natal/"
+      },
+      {
+        "id": "estacao-verao",
+        "titulo": "Estação Verão 2027 (shows)",
+        "icone": "ti-microphone-2",
+        "cor": "#F97316",
+        "imagem": "",
+        "credito_imagem": "",
+        "valor": null,
+        "ano": 2027,
+        "texto": "23 atrações anunciadas no Kartódromo. A produção é feita em parceria com uma empresa privada, e os ingressos são vendidos.",
+        "aviso": "Valor não divulgado pela Prefeitura — pedimos via Lei de Acesso à Informação.",
+        "fonte_nome": "Site oficial do evento",
+        "fonte_link": "https://estacaoveraopg.com.br"
+      },
+      {
+        "id": "publicidade",
+        "titulo": "Publicidade da Prefeitura (TV, jornais, portais e redes sociais)",
+        "icone": "ti-speakerphone",
+        "cor": "#8B5CF6",
+        "imagem": "",
+        "credito_imagem": "",
+        "valor": null,
+        "ano": 2026,
+        "texto": "Quanto a Prefeitura paga para aparecer na TV, em jornais, em grandes portais da região e nas redes sociais.",
+        "aviso": "Valor em levantamento. O Portal da Transparência tem a seção 'Serviços com publicidade e propaganda'.",
+        "fonte_nome": "Portal da Transparência de Praia Grande",
+        "fonte_link": "https://transparencia.praiagrande.sp.gov.br/TDAPortalClient.aspx?417"
+      }
+    ],
+    "como_mostrar": "Bloco logo abaixo do destaque do topo, com o título 'Quanto custou?'. Cards grandes com imagem (se o campo imagem estiver vazio, use fundo da cor do item + ícone gigante), valor em destaque (ou o selo amarelo de 'não divulgado'), texto curto, aviso em letra menor e link da fonte (nova aba). Botão 'Ouvir' em cada card. Para o valor, mostrar também 'Isso dá R$ X por morador' (valor ÷ 368.539)."
+  }
+}

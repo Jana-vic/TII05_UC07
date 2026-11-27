@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<!--
+  index.html - Estrutura da home do "De Olho na PG".
+
+  O que faz: define o "esqueleto" da página (cabeçalho, seções, rodapé).
+  Por que: manter HTML, CSS e JS separados deixa o site fácil de estudar
+           e fácil de atualizar quando chegarem dados novos.
+
+  ORDEM DAS SEÇÕES (pedida no arquivo de instruções):
+  destaque → quanto custou → o que tem hoje → impostômetro → pra onde vai
+  → obras → feiras → estação verão → vídeos → denúncia.
+
+  Nada de feira, show, vídeo ou valor é escrito aqui: tudo vem de
+  data/agenda.json e data/cidades.json, carregados pelo js/app.js.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- O que faz: adapta a página à largura do celular.
+       Por que: sem isto, o celular finge ter tela de computador. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="De Olho na PG: para onde vai o dinheiro de Praia Grande, com feiras, shows, obras e contas em linguagem simples.">
+
+  <title>Quem cuida da cidade — De Olho na PG</title>
+
+  <!-- Favicon: o olho do logo. Evita o 404 de favicon.ico. -->
+  <link rel="icon" type="image/svg+xml" href="img/olho.svg">
+
+  <!-- Poppins nos títulos e Nunito nos textos. O preconnect só agiliza a conexão. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tabler Icons: biblioteca de ícones via CDN (sem instalar nada). -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+  <!-- Nosso CSS vem depois dos CDNs para poder sobrescrever estilos se preciso. -->
+  <link rel="stylesheet" href="css/style.css?v=36">
+</head>
+
+<body>
+  <!-- ============================================================
+        CABEÇALHO MAIOR E AZUL (igual nas duas páginas)
+       O que faz: mostra o nome "De Olho na PG" à ESQUERDA, com o olho
+                  SVG de cílios e a frase embaixo; o menu fica à direita.
+       Por que: a atualização de 21/11/2026 pediu esse layout de portal
+                de notícias (nome grande na esquerda, pílulas na direita).
+       ============================================================ -->
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+
+      <a class="logo" href="index.html" aria-label="De Olho na PG — voltar ao início">
+        <svg class="logo__olho" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+          <!-- Olho com cílios: desenho próprio do De Olho na PG -->
+          <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 30 Q32 6 58 30 Q32 46 6 30 Z"/>
+            <path d="M14 21 L9 13"/>
+            <path d="M23 15.5 L20.5 7"/>
+            <path d="M32 14 L32 5"/>
+            <path d="M41 15.5 L43.5 7"/>
+            <path d="M50 21 L55 13"/>
+          </g>
+          <circle cx="32" cy="29" r="8" fill="currentColor"/>
+          <circle cx="35" cy="26" r="2.6" fill="#2563eb"/>
+        </svg>
+        <span>De Olho na PG</span>
+      </a>
+
+      <p class="cabecalho__subtitulo">Para onde vai o dinheiro de Praia Grande</p>
+
+      <!-- Botão do menu: aparece só no celular (via CSS).
+           aria-expanded é atualizado pelo JavaScript quando o menu abre/fecha. -->
+      <button
+        class="menu-botao"
+        id="menu-botao"
+        type="button"
+        aria-label="Abrir menu"
+        aria-controls="menu-principal"
+        aria-expanded="false"
+      >
+        <i class="ti ti-menu-2" aria-hidden="true"></i>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="siga-o-dinheiro.html">Siga o dinheiro</a>
+        <a href="rastro-do-dinheiro.html">Rastro do dinheiro</a>
+        <a href="quem-cuida.html" aria-current="page">Quem cuida da cidade</a>
+        <a href="quanto-custou.html">Quanto custou</a>
+        <a href="impostometro.html">Impostômetro</a>
+        <a href="obras.html">Obras</a>
+        <a href="feiras-e-lazer.html">Feiras e Lazer</a>
+        <a href="denuncia.html">Denúncia</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ============================================================
+         QUEM CUIDA DA CIDADE
+         O que faz: mostra quem manda na Prefeitura, quem cuida de cada
+                    secretaria, quem está na Câmara (quem saiu e quem entrou)
+                    e o placar de trabalho dos vereadores.
+         Por que: pedido da Jana — explicar a cidade como um organograma.
+         Dados: site oficial da Prefeitura (secretários, 21/11/2026),
+                Câmara Municipal e notícias com fonte.
+         ============================================================ -->
+    <section class="secao" id="quem" aria-labelledby="titulo-quem">
+      <div class="container">
+        <h1 class="titulo-principal" id="titulo-quem">Quem cuida da cidade</h1>
+        <p class="subtitulo">A cidade funciona como uma casa: a <strong>Prefeitura faz</strong> (cuida das ruas, escolas e postos) e a <strong>Câmara fiscaliza e cria as leis</strong>.</p>
+
+        <div class="organo__topo">
+          <div class="pessoa-card pessoa-card--prefeito"><img class="pessoa-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/prefeito/A-Prefeito-Alberto%20Mourao-perfil.png" alt="Foto do prefeito Alberto Mourão" onerror="this.remove()"><span class="pessoa-card__cargo">Prefeito</span><strong>Alberto Pereira Mourão</strong><small>Gestão 2025–2028</small></div>
+          <div class="pessoa-card"><img class="pessoa-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/foto-oficial-Vice-Rodrigao_OK-perfil.png" alt="Foto do vice-prefeito Rodrigo Santana" onerror="this.remove()"><span class="pessoa-card__cargo">Vice-prefeito</span><strong>Rodrigo Santana</strong><small>Também é secretário de Esporte e Lazer</small></div>
+        </div>
+        <p class="fonte-peq">Fonte: <a href="https://www2.praiagrande.sp.gov.br/estrutura-de-governo/prefeito" target="_blank" rel="noopener noreferrer">site oficial da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+
+        <h2 class="titulo-secao">🏢 As secretarias e quem cuida de cada uma</h2>
+        <p>São como os "departamentos" da Prefeitura. Cada um tem um secretário escolhido pelo prefeito.</p>
+        <div class="sec-grade">
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/saude-isaias.jpg" alt="Foto de José Isaías Costa Lima" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Saúde</p><p class="sec-card__pessoa">👤 José Isaías Costa Lima</p><p class="sec-card__faz">Postos, hospitais, remédios e vacinas</p><p class="sec-card__gasto">Gasto da área em 2025: <strong>R$ 558,6 mi</strong></p><a href="https://www2.praiagrande.sp.gov.br/secretario/saude" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/educacao-patricia.jpg" alt="Foto de Patricia Conceição Almeida Dias" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Educação</p><p class="sec-card__pessoa">👤 Patricia Conceição Almeida Dias</p><p class="sec-card__faz">Escolas, creches e merenda</p><p class="sec-card__gasto">Gasto da área em 2025: <strong>R$ 738,4 mi</strong></p><a href="https://www2.praiagrande.sp.gov.br/secretario/educacao" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/servicos-urbanos-soraia.jpg" alt="Foto de Soraia Milan" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Serviços Urbanos</p><p class="sec-card__pessoa">👤 Soraia Milan</p><p class="sec-card__faz">Limpeza, poda, cemitérios e zeladoria</p><a href="https://www2.praiagrande.sp.gov.br/secretario/servicos-urbanos" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/obras-publicas-eloisa.jpg" alt="Foto de Eloisa Ojea Gomes Tavares" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Obras Públicas</p><p class="sec-card__pessoa">👤 Eloisa Ojea Gomes Tavares</p><p class="sec-card__faz">Construção e reforma de prédios e ruas</p><a href="https://www2.praiagrande.sp.gov.br/secretario/obras-publicas" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/Secretarios/perfil/seguranca-mauricio-izumi.jpg" alt="Foto de Maurício Vieira Izumi" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Segurança Pública</p><p class="sec-card__pessoa">👤 Maurício Vieira Izumi</p><p class="sec-card__faz">Guarda Municipal e câmeras</p><p class="sec-card__gasto">Gasto da área em 2025: <strong>R$ 67,7 mi</strong></p><a href="https://www2.praiagrande.sp.gov.br/secretario/seguranca" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/transito-marcelino.jpg" alt="Foto de Marcelino Santos Gomes" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Trânsito</p><p class="sec-card__pessoa">👤 Marcelino Santos Gomes</p><p class="sec-card__faz">Sinalização, radares e fiscalização</p><a href="https://www2.praiagrande.sp.gov.br/secretario/transito" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/transporte-leandro.jpg" alt="Foto de Leandro Avelino Rodrigues Cruz" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Transporte</p><p class="sec-card__pessoa">👤 Leandro Avelino Rodrigues Cruz</p><p class="sec-card__faz">Ônibus e transporte público</p><p class="sec-card__gasto">Gasto da área em 2025: <strong>R$ 18,2 mi</strong></p><a href="https://www2.praiagrande.sp.gov.br/secretario/transporte" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/assistencia-social-gisele.jpg" alt="Foto de Gisele Domingues" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Assistência Social</p><p class="sec-card__pessoa">👤 Gisele Domingues</p><p class="sec-card__faz">CRAS, ajuda a famílias e idosos</p><p class="sec-card__gasto">Gasto da área em 2025: <strong>R$ 44,9 mi</strong></p><a href="https://www2.praiagrande.sp.gov.br/secretario/assistencia-social" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/esporte-rodrigo-santana.jpg" alt="Foto de Rodrigo Santana" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Esporte e Lazer</p><p class="sec-card__pessoa">👤 Rodrigo Santana (vice-prefeito)</p><p class="sec-card__faz">Escolinhas, torneios e quadras</p><p class="sec-card__gasto">Gasto da área em 2025: <strong>R$ 28,2 mi</strong></p><a href="https://www2.praiagrande.sp.gov.br/secretario/esporte-lazer" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/cultura-turismo-mauricio-petiz.jpg" alt="Foto de Mauricio Petiz" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Cultura e Turismo</p><p class="sec-card__pessoa">👤 Mauricio Petiz</p><p class="sec-card__faz">Eventos, shows e turismo</p><a href="https://www2.praiagrande.sp.gov.br/secretario/cultura-turismo" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/meio-ambiente-valdir.jpg" alt="Foto de Valdir Pereira Ramos Filho" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Meio Ambiente</p><p class="sec-card__pessoa">👤 Valdir Pereira Ramos Filho</p><p class="sec-card__faz">Áreas verdes e licença ambiental</p><p class="sec-card__gasto">Gasto da área em 2025: <strong>R$ 5,3 mi</strong></p><a href="https://www2.praiagrande.sp.gov.br/secretario/meio-ambiente" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/habitacao-fabricio.jpg" alt="Foto de Fabrício Menezes de Paula" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Habitação</p><p class="sec-card__pessoa">👤 Fabrício Menezes de Paula</p><p class="sec-card__faz">Moradia popular</p><p class="sec-card__gasto">Gasto da área em 2025: <strong>R$ 3,5 mi</strong></p><a href="https://www2.praiagrande.sp.gov.br/secretario/habitacao" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/urbanismo-luis-fernando.jpg" alt="Foto de Luis Fernando Félix de Paula" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Urbanismo</p><p class="sec-card__pessoa">👤 Luis Fernando Félix de Paula</p><p class="sec-card__faz">Regras de construção e orla</p><a href="https://www2.praiagrande.sp.gov.br/secretario/urbanismo" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/financas-mola.jpg" alt="Foto de Cristiano de Mola" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Finanças</p><p class="sec-card__pessoa">👤 Cristiano de Mola</p><p class="sec-card__faz">Impostos, IPTU e contas da Prefeitura</p><a href="https://www2.praiagrande.sp.gov.br/secretario/financas" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/administracao-ronaldo-perfil-thumbnail.jpg" alt="Foto de Ronaldo Ferreira de Alcantara" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Administração</p><p class="sec-card__pessoa">👤 Ronaldo Ferreira de Alcantara</p><p class="sec-card__faz">Servidores, compras e licitações</p><a href="https://www2.praiagrande.sp.gov.br/secretario/administracao" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/governo-galo.jpg" alt="Foto de Alexandre Gallo Rodrigues" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Governo</p><p class="sec-card__pessoa">👤 Alexandre Gallo Rodrigues</p><p class="sec-card__faz">Coordena as secretarias e o e-SIC</p><a href="https://www2.praiagrande.sp.gov.br/secretario/governo" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/planejamento-josie.jpg" alt="Foto de Josie Yabuta de Lima Hollanda" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Planejamento</p><p class="sec-card__pessoa">👤 Josie Yabuta de Lima Hollanda</p><p class="sec-card__faz">Plano Diretor e dados da cidade</p><a href="https://www2.praiagrande.sp.gov.br/secretario/planejamento" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/Secretarios/perfil/assuntos-institucionais-joao.jpg" alt="Foto de João Alves Corrêa Neto" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Assuntos Institucionais (Emprego)</p><p class="sec-card__pessoa">👤 João Alves Corrêa Neto</p><p class="sec-card__faz">PAT, MEI e emprego</p><a href="https://www2.praiagrande.sp.gov.br/secretario/assuntos-institucionais" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/inclusao-social-vera.jpg" alt="Foto de Vera Lucia Figueiredo Benício" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Diversidade e Inclusão</p><p class="sec-card__pessoa">👤 Vera Lucia Figueiredo Benício</p><p class="sec-card__faz">Direitos e inclusão</p><a href="https://www2.praiagrande.sp.gov.br/secretario/diversidade-e-inclusao" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/projetos-especiais-thumbnail.jpg" alt="Foto de Aparecida Regina Fermino da Silva" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Projetos Especiais e Estratégicos</p><p class="sec-card__pessoa">👤 Aparecida Regina Fermino da Silva</p><p class="sec-card__faz">Grandes projetos da cidade</p><a href="https://www2.praiagrande.sp.gov.br/secretario/projetos-especiais" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/Secretarios/perfil/dr-reinaldo.jpg" alt="Foto de Reinaldo Moreira Bruno" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Geral de Gabinete</p><p class="sec-card__pessoa">👤 Reinaldo Moreira Bruno</p><p class="sec-card__faz">Apoio direto ao prefeito</p><a href="https://www2.praiagrande.sp.gov.br/secretario/geral-de-gabinete" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="sec-card"><img class="sec-card__foto" src="https://www2.praiagrande.sp.gov.br/files/img/secretarios/perfil/procuradoria-glaucia.jpg" alt="Foto de Gláucia Antunes Alvarez" loading="lazy" onerror="this.remove()"><p class="sec-card__nome">Procuradoria Geral</p><p class="sec-card__pessoa">👤 Gláucia Antunes Alvarez</p><p class="sec-card__faz">Advogados da Prefeitura</p><a href="https://www2.praiagrande.sp.gov.br/secretario/procuradoria" target="_blank" rel="noopener noreferrer">Ver no site da Prefeitura<span class="sr-only"> (abre em nova aba)</span></a></article>
+        </div>
+        <p class="fonte-peq">Nomes e fotos oficiais: site da Prefeitura de Praia Grande (conferidos em 21/11/2026). Gastos por área: relatório da Prefeitura ao Tesouro Nacional (2025). Veja mais em <a href="siga-o-dinheiro.html">Siga o dinheiro</a>.</p>
+
+        <h2 class="titulo-secao">🏛️ A Câmara: quem você elegeu e quem está na cadeira</h2>
+        <div class="caixa-info">
+          <p><strong>Curiosidade:</strong> quando um vereador eleito vira secretário da Prefeitura, ele se licencia e um <strong>suplente</strong> (o próximo mais votado do partido) assume a cadeira. Assim, nem sempre quem está votando na Câmara é quem recebeu o seu voto.</p>
+        </div>
+        <div class="camara-duas">
+          <div>
+            <h3>🗳️ Os 23 eleitos na urna (2024)</h3>
+            <ul class="lista-eleitos">
+              <li class="">Marquinho</li>
+              <li class="saiu">Eduarda Campopiano <small>— eleita deputada (sai em 2027)</small></li>
+              <li class="">Paulo Monteiro</li>
+              <li class="">Gordinho do Povo</li>
+              <li class="saiu">Marcelino <small>— virou secretário</small></li>
+              <li class="">Serginho Sim</li>
+              <li class="">Diego Vieira</li>
+              <li class="">Marcio Alemão</li>
+              <li class="">Clayton Polezzi</li>
+              <li class="">Zezão</li>
+              <li class="">Renata Zabeu</li>
+              <li class="">Hugo Ribeiro</li>
+              <li class="">Dr. Marcelo Cruz</li>
+              <li class="">Marcinho MJ</li>
+              <li class="">Rômulo Brasil</li>
+              <li class="">Anderson Martins</li>
+              <li class="">Eduardo Xavier</li>
+              <li class="">Gugu Mil Grau</li>
+              <li class="">Cadu Barbosa</li>
+              <li class="">Emerson Camargo</li>
+              <li class="">Diego Alvares</li>
+              <li class="">Beto Rossi</li>
+              <li class="">Janaina Ballaris</li>
+            </ul>
+            <p class="fonte-peq">Fonte: <a href="https://www.otempo.com.br/eleicoes/2024/vereador/2024/10/7/eleicoes-2024-veja-a-lista-dos-vereadores-eleitos-em-praia-grand" target="_blank" rel="noopener noreferrer">resultado das eleições de 2024<span class="sr-only"> (abre em nova aba)</span></a>. Em cinza: quem saiu ou vai sair.</p>
+          </div>
+          <div>
+            <h3>🔄 Quem saiu e quem entrou</h3>
+            <div class="mov-grade">
+          <article class="mov-card"><p class="mov-card__nome">Marcelino</p><p class="mov-card__sub">eleito em 2024 (MDB)</p><p class="mov-card__motivo">🏛️ Licenciou-se para ser secretário de Trânsito</p><p class="mov-card__entrou">➡️ Vera Benício (suplente) assumiu a cadeira</p><a href="https://www.diariodolitoral.com.br/cotidiano/suplentes-herdam-cadeiras-nas-camaras-do-litoral-de-sp-veja-o-que/" target="_blank" rel="noopener noreferrer">Fonte<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="mov-card"><p class="mov-card__nome">Vera Benício</p><p class="mov-card__sub">suplente que assumiu a vaga de Marcelino</p><p class="mov-card__motivo">🏛️ Hoje é secretária de Diversidade e Inclusão</p><p class="mov-card__entrou">➡️ A cadeira passou para outro suplente</p><a href="https://www2.praiagrande.sp.gov.br/secretario/diversidade-e-inclusao" target="_blank" rel="noopener noreferrer">Fonte<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="mov-card"><p class="mov-card__nome">Eduarda Campopiano</p><p class="mov-card__sub">eleita em 2024 (PL)</p><p class="mov-card__motivo">🗳️ Eleita deputada estadual em outubro de 2026</p><p class="mov-card__entrou">➡️ Sai da Câmara quando tomar posse na Alesp (2027). Suplente: em confirmação</p><a href="https://sbtnews.sbt.com.br/noticia/eleicoes/influencer-do-pl-e-a-deputada-estadual-mais-votada-de-sp" target="_blank" rel="noopener noreferrer">Fonte<span class="sr-only"> (abre em nova aba)</span></a></article>
+            </div>
+            <p class="fonte-peq">Natanael Vieira, que hoje está na Câmara, não estava entre os 23 eleitos: está no cargo como suplente. Também apresentaram propostas como suplentes em 2025–2026, segundo o sistema da Câmara: Ednaldo dos Santos Passos e Jefferson Lins Rodrigues. Lista completa de licenças em levantamento.</p>
+          </div>
+        </div>
+        <p><a class="botao-link" href="vereadores.html">Ver os vereadores em exercício: contatos, emendas e votações →</a></p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PLACAR DE TRABALHO (pedido da Jana)
+         O que faz: mostra, com números do sistema da Câmara, o que cada
+                    vereador apresentou. O leitor escolhe a ordem.
+         Por que: mostrar quem trabalha pela cidade, só com fatos.
+         Dados: data/placar.json — montado por js/placar.js
+         ============================================================ -->
+    <section class="secao" id="placar" aria-labelledby="titulo-placar">
+      <div class="container">
+        <h2 class="titulo-secao" id="titulo-placar">🏛️ Placar de trabalho dos vereadores</h2>
+        <p id="placar-explicacao"></p>
+        <div class="placar__curiosidades" id="placar-curiosidades"></div>
+        <div class="placar__controles">
+          <label for="placar-ordem"><strong>Ordenar por:</strong></label>
+          <select id="placar-ordem">
+            <option value="nome">Nome</option>
+            <option value="leis_aprovadas">Mais leis aprovadas</option>
+            <option value="projetos_lei">Mais projetos de lei</option>
+            <option value="requerimentos">Mais requerimentos</option>
+            <option value="indicacoes">Mais indicações</option>
+            <option value="mocoes">Mais moções</option>
+          </select>
+          <button class="botao-ouvir" type="button" id="placar-ouvir"><i class="ti ti-volume" aria-hidden="true"></i> Ouvir</button>
+        </div>
+        <div class="placar__tabela-wrap">
+          <table class="placar">
+            <caption class="sr-only">Placar de trabalho dos vereadores</caption>
+            <thead>
+              <tr><th scope="col">Vereador</th><th scope="col" class="placar__destaque">⭐ Leis aprovadas (2025)</th><th scope="col">Projetos de lei</th><th scope="col">Requerimentos</th><th scope="col">Indicações</th><th scope="col">Moções</th></tr>
+            </thead>
+            <tbody id="placar-corpo"><tr><td colspan="6">Carregando…</td></tr></tbody>
+          </table>
+        </div>
+        <details class="placar__como">
+          <summary>Como contamos</summary>
+          <ul id="placar-como"></ul>
+          <p class="fonte-peq" id="placar-fonte"></p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       RODAPÉ COM MENU (igual em todas as páginas)
+       O que faz: repete o menu, mostra as fontes oficiais e tem o botão
+                  "Voltar ao topo".
+       Por que: a pessoa chega no fim da página e já vai para outro assunto
+                sem precisar subir tudo de novo.
+       ============================================================ -->
+  <footer class="rodape rodape--menu">
+    <div class="container rodape__grade">
+      <div class="rodape__coluna">
+        <p class="rodape__marca"><strong>De Olho na PG</strong></p>
+        <p>Para onde vai o dinheiro de Praia Grande.</p>
+        <p class="rodape__aviso">Projeto independente de transparência. Não somos ligados a nenhum partido ou político. Todos os dados vêm de fontes oficiais.</p>
+      </div>
+      <nav class="rodape__coluna" aria-label="Menu do rodapé">
+        <p class="rodape__titulo">Navegue</p>
+        <ul class="rodape__lista">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="siga-o-dinheiro.html">Siga o dinheiro</a></li>
+          <li><a href="rastro-do-dinheiro.html">Rastro do dinheiro</a></li>
+          <li><a href="quem-cuida.html">Quem cuida da cidade</a></li>
+          <li><a href="quanto-custou.html">Quanto custou</a></li>
+          <li><a href="impostometro.html">Impostômetro</a></li>
+          <li><a href="obras.html">Obras</a></li>
+          <li><a href="feiras-e-lazer.html">Feiras e Lazer</a></li>
+          <li><a href="denuncia.html">Denúncia</a></li>
+          <li><a href="vereadores.html">Vereadores (detalhes)</a></li>
+        </ul>
+      </nav>
+      <div class="rodape__coluna">
+        <p class="rodape__titulo">Fontes oficiais</p>
+        <ul class="rodape__lista">
+          <li><a href="https://transparencia.praiagrande.sp.gov.br/TDAPortalClient.aspx?417" target="_blank" rel="noopener noreferrer">Portal da Transparência de Praia Grande <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www.praiagrande.sp.leg.br/" target="_blank" rel="noopener noreferrer">Câmara Municipal de Praia Grande <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://ouvidoria.etransparencia.com.br/praiagrande.sp/wpstartpagenew.aspx" target="_blank" rel="noopener noreferrer">Pedir informação (e-SIC / Ouvidoria) <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www2.praiagrande.sp.gov.br/acompanhamento-obras" target="_blank" rel="noopener noreferrer">Acompanhamento de Obras <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container rodape__base">
+      <a href="#topo" class="botao-topo"><i class="ti ti-arrow-up" aria-hidden="true"></i> Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <!-- O script vem no fim do body: assim o HTML já existe quando o JS rodar. -->
+  <script src="js/app.js?v=36"></script>
+
+  <script src="js/placar.js?v=36"></script>
+</body>
+</html>

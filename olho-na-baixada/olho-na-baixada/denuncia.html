@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!--
+  index.html - Estrutura da home do "De Olho na PG".
+
+  O que faz: define o "esqueleto" da página (cabeçalho, seções, rodapé).
+  Por que: manter HTML, CSS e JS separados deixa o site fácil de estudar
+           e fácil de atualizar quando chegarem dados novos.
+
+  ORDEM DAS SEÇÕES (pedida no arquivo de instruções):
+  destaque → quanto custou → o que tem hoje → impostômetro → pra onde vai
+  → obras → feiras → estação verão → vídeos → denúncia.
+
+  Nada de feira, show, vídeo ou valor é escrito aqui: tudo vem de
+  data/agenda.json e data/cidades.json, carregados pelo js/app.js.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- O que faz: adapta a página à largura do celular.
+       Por que: sem isto, o celular finge ter tela de computador. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="De Olho na PG: para onde vai o dinheiro de Praia Grande, com feiras, shows, obras e contas em linguagem simples.">
+
+  <title>Denúncia — De Olho na PG</title>
+
+  <!-- Favicon: o olho do logo. Evita o 404 de favicon.ico. -->
+  <link rel="icon" type="image/svg+xml" href="img/olho.svg">
+
+  <!-- Poppins nos títulos e Nunito nos textos. O preconnect só agiliza a conexão. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tabler Icons: biblioteca de ícones via CDN (sem instalar nada). -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+  <!-- Nosso CSS vem depois dos CDNs para poder sobrescrever estilos se preciso. -->
+  <link rel="stylesheet" href="css/style.css?v=36">
+</head>
+
+<body>
+  <!-- ============================================================
+        CABEÇALHO MAIOR E AZUL (igual nas duas páginas)
+       O que faz: mostra o nome "De Olho na PG" à ESQUERDA, com o olho
+                  SVG de cílios e a frase embaixo; o menu fica à direita.
+       Por que: a atualização de 21/11/2026 pediu esse layout de portal
+                de notícias (nome grande na esquerda, pílulas na direita).
+       ============================================================ -->
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+
+      <a class="logo" href="index.html" aria-label="De Olho na PG — voltar ao início">
+        <svg class="logo__olho" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+          <!-- Olho com cílios: desenho próprio do De Olho na PG -->
+          <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 30 Q32 6 58 30 Q32 46 6 30 Z"/>
+            <path d="M14 21 L9 13"/>
+            <path d="M23 15.5 L20.5 7"/>
+            <path d="M32 14 L32 5"/>
+            <path d="M41 15.5 L43.5 7"/>
+            <path d="M50 21 L55 13"/>
+          </g>
+          <circle cx="32" cy="29" r="8" fill="currentColor"/>
+          <circle cx="35" cy="26" r="2.6" fill="#2563eb"/>
+        </svg>
+        <span>De Olho na PG</span>
+      </a>
+
+      <p class="cabecalho__subtitulo">Para onde vai o dinheiro de Praia Grande</p>
+
+      <!-- Botão do menu: aparece só no celular (via CSS).
+           aria-expanded é atualizado pelo JavaScript quando o menu abre/fecha. -->
+      <button
+        class="menu-botao"
+        id="menu-botao"
+        type="button"
+        aria-label="Abrir menu"
+        aria-controls="menu-principal"
+        aria-expanded="false"
+      >
+        <i class="ti ti-menu-2" aria-hidden="true"></i>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="siga-o-dinheiro.html">Siga o dinheiro</a>
+        <a href="rastro-do-dinheiro.html">Rastro do dinheiro</a>
+        <a href="quem-cuida.html">Quem cuida da cidade</a>
+        <a href="quanto-custou.html">Quanto custou</a>
+        <a href="impostometro.html">Impostômetro</a>
+        <a href="obras.html">Obras</a>
+        <a href="feiras-e-lazer.html">Feiras e Lazer</a>
+        <a href="denuncia.html" aria-current="page">Denúncia</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ============================================================
+         DENÚNCIA (sem login)
+         O que faz: leva a pessoa para os canais OFICIAIS, onde dá para
+                    denunciar até de forma anônima, e ensina a fazer uma
+                    boa denúncia.
+         Por que: login espanta quem tem medo de se identificar e obrigaria
+                  o site a guardar dados pessoais (LGPD). Quem guarda os
+                  dados da denúncia é o órgão oficial.
+         ============================================================ -->
+    <section class="secao" id="denuncia-canais" aria-labelledby="titulo-denuncia">
+      <div class="container">
+        <h1 class="titulo-principal" id="titulo-denuncia">Viu algo errado? Denuncie</h1>
+        <p class="subtitulo">Mande para o De Olho na PG o que está errado no seu bairro — com foto, se tiver. Seu nome e telefone são opcionais.</p>
+
+        <!-- ============================================================
+             FORMULÁRIO DE DENÚNCIA (em cima, como a Jana pediu)
+             O que faz: a pessoa conta o que viu, escolhe o bairro, pode
+                        anexar foto e deixar nome/telefone (opcionais).
+                        Ao enviar, o site monta a mensagem e abre o WhatsApp
+                        (ou o e-mail) do De Olho na PG, configurado em
+                        data/config.json. O site NÃO guarda nada.
+             Por que: os moradores viram fonte de notícia, como nos
+                      canais de notícia da cidade.
+             ============================================================ -->
+        <form class="form-denuncia" id="form-denuncia" novalidate>
+          <h2 class="titulo-secao">📣 Conte para a gente</h2>
+          <div class="form-denuncia__grade">
+            <label>O que você quer denunciar? *
+              <select name="assunto" required>
+                <option value="">Escolha o assunto</option>
+                <option>Buraco, rua ou obra</option><option>Saúde (posto, hospital, remédio)</option><option>Escola ou creche</option>
+                <option>Roubo ou segurança</option><option>Trânsito</option><option>Lixo e limpeza</option>
+                <option>Dinheiro público (gasto estranho, contrato)</option><option>Outro</option>
+              </select>
+            </label>
+            <label>Bairro *
+              <select name="bairro" id="den-bairro" required><option value="">Escolha o bairro</option></select>
+            </label>
+            <label class="form-denuncia__largo">O que aconteceu? *
+              <textarea name="texto" rows="5" required placeholder="Conte o que viu, onde e quando. Ex.: Buraco grande na Rua X, em frente ao número 100, há duas semanas."></textarea>
+            </label>
+            <label class="form-denuncia__largo">Foto (opcional)
+              <input type="file" name="foto" id="den-foto" accept="image/*">
+              <small>A foto aparece aqui para você conferir. Ela não sai do seu celular até você anexar no WhatsApp ou no e-mail.</small>
+              <img id="den-foto-previa" alt="Prévia da foto escolhida" hidden>
+            </label>
+            <label>Seu nome (opcional)
+              <input type="text" name="nome" autocomplete="name" placeholder="Pode deixar em branco">
+            </label>
+            <label>Telefone (opcional)
+              <input type="tel" name="telefone" autocomplete="tel" placeholder="(13) 9 9999-9999">
+            </label>
+          </div>
+          <label class="form-denuncia__check"><input type="checkbox" name="publicar"> Pode publicar a minha denúncia no site <strong>sem o meu nome</strong>.</label>
+          <label class="form-denuncia__check"><input type="checkbox" name="lgpd" required> Li e concordo: meus dados (se eu colocar) servem só para entrar em contato sobre esta denúncia e não serão publicados nem repassados. *</label>
+          <p class="form-denuncia__aviso">⚠️ Conte só o que você viu. Não envie fotos de rosto de pessoas acusadas nem de crianças. Toda denúncia é conferida antes de virar notícia.</p>
+          <div class="form-denuncia__botoes">
+            <button type="submit" class="canal__botao" data-via="whatsapp">📲 Enviar pelo WhatsApp</button>
+            <button type="submit" class="canal__botao canal__botao--azul" data-via="email">✉️ Enviar por e-mail</button>
+          </div>
+          <p class="form-denuncia__msg" id="den-msg" role="status" aria-live="polite"></p>
+        </form>
+
+        <h2 class="titulo-secao">🏛️ Ou fale direto com os órgãos oficiais</h2>
+        <div class="canais">
+          <article class="canal"><p class="canal__titulo">🏛️ Ouvidoria da Prefeitura</p><p>Reclamações e denúncias sobre serviços da Prefeitura: posto de saúde, escola, obra parada, buraco, servidor.</p><a class="canal__botao" href="https://ouvidoria.etransparencia.com.br/praiagrande.sp/wpstartpagenew.aspx" target="_blank" rel="noopener noreferrer">Abrir a Ouvidoria<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="canal"><p class="canal__titulo">📄 Pedido de informação (e-SIC)</p><p>Quer saber quanto custou algo ou ver um contrato? A Prefeitura tem 20 dias para responder (pode prorrogar por mais 10).</p><a class="canal__botao" href="https://ouvidoria.etransparencia.com.br/praiagrande.sp/wpstartpagenew.aspx" target="_blank" rel="noopener noreferrer">Fazer um pedido<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="canal"><p class="canal__titulo">⚖️ Ministério Público de SP</p><p>Suspeita de desvio de dinheiro, contrato irregular ou crime contra a administração pública.</p><a class="canal__botao" href="https://www.mpsp.mp.br/ouvidoria" target="_blank" rel="noopener noreferrer">Denunciar ao MP-SP<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="canal"><p class="canal__titulo">🔎 Tribunal de Contas (TCE-SP)</p><p>Irregularidade em licitação, contrato ou uso do dinheiro público pela Prefeitura ou pela Câmara.</p><a class="canal__botao" href="https://www.tce.sp.gov.br/ouvidoria" target="_blank" rel="noopener noreferrer">Denunciar ao TCE-SP<span class="sr-only"> (abre em nova aba)</span></a></article>
+          <article class="canal"><p class="canal__titulo">🚔 Crime acontecendo agora</p><p>Roubo, violência ou emergência: ligue <strong>190</strong> (Polícia Militar) ou <strong>153</strong> (Guarda Municipal).</p><a class="canal__botao" href="tel:190">Ligar 190</a></article>
+          <article class="canal"><p class="canal__titulo">🕵️ Denúncia anônima de crime</p><p>Disque-Denúncia de São Paulo: você não precisa dizer seu nome.</p><a class="canal__botao" href="tel:181">Ligar 181</a></article>
+        </div>
+        <h2 class="titulo-secao">✍️ Como fazer uma boa denúncia</h2>
+        <ol class="passos-denuncia">
+          <li><strong>O quê:</strong> conte o que aconteceu, com poucas palavras e sem xingamentos.</li>
+          <li><strong>Onde:</strong> rua, número, bairro ou um ponto de referência.</li>
+          <li><strong>Quando:</strong> dia e horário (ou desde quando acontece).</li>
+          <li><strong>Prova:</strong> foto, vídeo, nota fiscal ou print, se tiver.</li>
+          <li><strong>Guarde o protocolo:</strong> é com ele que você acompanha a resposta.</li>
+        </ol>
+        <div class="caixa-info"><p><strong>Importante:</strong> conte só o que você viu ou consegue provar. Acusar alguém sem prova pode virar processo contra quem acusou. Os canais oficiais investigam por você.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       RODAPÉ COM MENU (igual em todas as páginas)
+       O que faz: repete o menu, mostra as fontes oficiais e tem o botão
+                  "Voltar ao topo".
+       Por que: a pessoa chega no fim da página e já vai para outro assunto
+                sem precisar subir tudo de novo.
+       ============================================================ -->
+  <footer class="rodape rodape--menu">
+    <div class="container rodape__grade">
+      <div class="rodape__coluna">
+        <p class="rodape__marca"><strong>De Olho na PG</strong></p>
+        <p>Para onde vai o dinheiro de Praia Grande.</p>
+        <p class="rodape__aviso">Projeto independente de transparência. Não somos ligados a nenhum partido ou político. Todos os dados vêm de fontes oficiais.</p>
+      </div>
+      <nav class="rodape__coluna" aria-label="Menu do rodapé">
+        <p class="rodape__titulo">Navegue</p>
+        <ul class="rodape__lista">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="siga-o-dinheiro.html">Siga o dinheiro</a></li>
+          <li><a href="rastro-do-dinheiro.html">Rastro do dinheiro</a></li>
+          <li><a href="quem-cuida.html">Quem cuida da cidade</a></li>
+          <li><a href="quanto-custou.html">Quanto custou</a></li>
+          <li><a href="impostometro.html">Impostômetro</a></li>
+          <li><a href="obras.html">Obras</a></li>
+          <li><a href="feiras-e-lazer.html">Feiras e Lazer</a></li>
+          <li><a href="denuncia.html">Denúncia</a></li>
+          <li><a href="vereadores.html">Vereadores (detalhes)</a></li>
+        </ul>
+      </nav>
+      <div class="rodape__coluna">
+        <p class="rodape__titulo">Fontes oficiais</p>
+        <ul class="rodape__lista">
+          <li><a href="https://transparencia.praiagrande.sp.gov.br/TDAPortalClient.aspx?417" target="_blank" rel="noopener noreferrer">Portal da Transparência de Praia Grande <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www.praiagrande.sp.leg.br/" target="_blank" rel="noopener noreferrer">Câmara Municipal de Praia Grande <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://ouvidoria.etransparencia.com.br/praiagrande.sp/wpstartpagenew.aspx" target="_blank" rel="noopener noreferrer">Pedir informação (e-SIC / Ouvidoria) <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www2.praiagrande.sp.gov.br/acompanhamento-obras" target="_blank" rel="noopener noreferrer">Acompanhamento de Obras <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container rodape__base">
+      <a href="#topo" class="botao-topo"><i class="ti ti-arrow-up" aria-hidden="true"></i> Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <!-- O script vem no fim do body: assim o HTML já existe quando o JS rodar. -->
+  <script src="js/app.js?v=36"></script>
+  <script src="js/denuncia.js?v=36"></script>
+</body>
+</html>

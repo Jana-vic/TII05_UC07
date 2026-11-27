@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<!--
+  index.html - Estrutura da home do "De Olho na PG".
+
+  O que faz: define o "esqueleto" da página (cabeçalho, seções, rodapé).
+  Por que: manter HTML, CSS e JS separados deixa o site fácil de estudar
+           e fácil de atualizar quando chegarem dados novos.
+
+  ORDEM DAS SEÇÕES (pedida no arquivo de instruções):
+  destaque → quanto custou → o que tem hoje → impostômetro → pra onde vai
+  → obras → feiras → estação verão → vídeos → denúncia.
+
+  Nada de feira, show, vídeo ou valor é escrito aqui: tudo vem de
+  data/agenda.json e data/cidades.json, carregados pelo js/app.js.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- O que faz: adapta a página à largura do celular.
+       Por que: sem isto, o celular finge ter tela de computador. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="De Olho na PG: para onde vai o dinheiro de Praia Grande, com feiras, shows, obras e contas em linguagem simples.">
+
+  <title>Rastro do dinheiro — De Olho na PG</title>
+
+  <!-- Favicon: o olho do logo. Evita o 404 de favicon.ico. -->
+  <link rel="icon" type="image/svg+xml" href="img/olho.svg">
+
+  <!-- Poppins nos títulos e Nunito nos textos. O preconnect só agiliza a conexão. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tabler Icons: biblioteca de ícones via CDN (sem instalar nada). -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+  <!-- Nosso CSS vem depois dos CDNs para poder sobrescrever estilos se preciso. -->
+  <link rel="stylesheet" href="css/style.css?v=36">
+</head>
+
+<body>
+  <!-- ============================================================
+        CABEÇALHO MAIOR E AZUL (igual nas duas páginas)
+       O que faz: mostra o nome "De Olho na PG" à ESQUERDA, com o olho
+                  SVG de cílios e a frase embaixo; o menu fica à direita.
+       Por que: a atualização de 21/11/2026 pediu esse layout de portal
+                de notícias (nome grande na esquerda, pílulas na direita).
+       ============================================================ -->
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+
+      <a class="logo" href="index.html" aria-label="De Olho na PG — voltar ao início">
+        <svg class="logo__olho" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+          <!-- Olho com cílios: desenho próprio do De Olho na PG -->
+          <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 30 Q32 6 58 30 Q32 46 6 30 Z"/>
+            <path d="M14 21 L9 13"/>
+            <path d="M23 15.5 L20.5 7"/>
+            <path d="M32 14 L32 5"/>
+            <path d="M41 15.5 L43.5 7"/>
+            <path d="M50 21 L55 13"/>
+          </g>
+          <circle cx="32" cy="29" r="8" fill="currentColor"/>
+          <circle cx="35" cy="26" r="2.6" fill="#2563eb"/>
+        </svg>
+        <span>De Olho na PG</span>
+      </a>
+
+      <p class="cabecalho__subtitulo">Para onde vai o dinheiro de Praia Grande</p>
+
+      <!-- Botão do menu: aparece só no celular (via CSS).
+           aria-expanded é atualizado pelo JavaScript quando o menu abre/fecha. -->
+      <button
+        class="menu-botao"
+        id="menu-botao"
+        type="button"
+        aria-label="Abrir menu"
+        aria-controls="menu-principal"
+        aria-expanded="false"
+      >
+        <i class="ti ti-menu-2" aria-hidden="true"></i>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="siga-o-dinheiro.html">Siga o dinheiro</a>
+        <a href="rastro-do-dinheiro.html" aria-current="page">Rastro do dinheiro</a>
+        <a href="quem-cuida.html">Quem cuida da cidade</a>
+        <a href="quanto-custou.html">Quanto custou</a>
+        <a href="impostometro.html">Impostômetro</a>
+        <a href="obras.html">Obras</a>
+        <a href="feiras-e-lazer.html">Feiras e Lazer</a>
+        <a href="denuncia.html">Denúncia</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ============================================================
+         RASTRO DO DINHEIRO (animação)
+         O que faz: mapa do Brasil com Brasília, o Estado de SP e Praia Grande.
+                    Bolinhas de dinheiro saem e voltam, passo a passo, com o
+                    valor bem grande do lado. Onde não sabemos o destino,
+                    aparece um "?" vermelho.
+         Por que: ideia da Jana — qualquer pessoa entende vendo o caminho.
+         Dados: Receita Federal 2025, Portal da Transparência 2025 e RREO 2025.
+         ============================================================ -->
+    <section class="secao" id="rastro" aria-labelledby="titulo-rastro">
+      <div class="container">
+        <h1 class="titulo-principal" id="titulo-rastro">Rastro do dinheiro</h1>
+        <p class="subtitulo">Veja o caminho do dinheiro de Praia Grande: o que vai para Brasília, o que volta e onde a gente perde o rastro. Ano de 2025.</p>
+
+        <div class="rastro-anim">
+          <div class="rastro-anim__mapa">
+            <svg id="mapa-rastro" viewBox="0 0 600 580" role="img" preserveAspectRatio="xMidYMid meet" aria-labelledby="mapa-titulo mapa-desc">
+              <title id="mapa-titulo">Mapa do caminho do dinheiro</title>
+              <desc id="mapa-desc">Mapa simplificado do Brasil com Brasília, o Estado de São Paulo e Praia Grande. Setas mostram o dinheiro indo e voltando.</desc>
+              <polygon class="mapa__brasil" points="327.6,23.8 350.0,58.8 364.0,86.8 379.4,92.4 425.6,106.4 464.8,124.6 504.0,134.4 529.2,152.6 557.2,161.0 562.8,184.8 557.2,215.6 532.0,238.0 511.0,266.0 504.0,301.0 495.6,338.8 487.2,371.0 476.0,392.0 445.2,406.0 424.2,411.6 400.4,420.0 378.0,439.6 369.6,455.0 369.6,483.0 352.8,495.6 336.0,518.0 317.8,537.6 302.4,555.8 273.0,518.0 243.6,506.8 266.0,476.0 285.6,442.4 289.8,420.0 271.6,399.0 239.4,393.4 236.6,366.8 245.0,338.8 233.8,312.2 207.2,294.0 203.0,275.8 182.0,266.0 154.0,259.0 135.8,238.0 117.6,222.6 70.0,238.0 36.4,224.0 16.8,186.2 28.0,154.0 70.0,142.8 77.0,105.0 72.8,70.0 112.0,56.0 147.0,28.0 182.0,26.6 200.2,11.2 212.8,28.0 245.0,56.0 273.0,51.8 294.0,53.2"/>
+              <polygon class="mapa__sp" points="306.6,399.0 336.0,364.0 357.0,362.6 385.0,364.0 394.8,385.0 420.0,397.6 431.2,406.0 414.4,417.2 400.4,420.0 379.4,435.4 369.6,434.0 359.8,428.4 351.4,408.8 329.0,400.4"/>
+          <path id="cam-pg-bsb" class="mapa__caminho mapa__caminho--pg-bsb" d="M400.4,420.0 Q449.9,362.6 379.4,305.2"/>
+          <path id="cam-bsb-pg" class="mapa__caminho mapa__caminho--bsb-pg" d="M379.4,305.2 Q279.9,372.6 400.4,420.0"/>
+          <path id="cam-pg-sp" class="mapa__caminho mapa__caminho--pg-sp" d="M400.4,420.0 Q395.0,438.1 369.6,396.2"/>
+          <path id="cam-sp-pg" class="mapa__caminho mapa__caminho--sp-pg" d="M369.6,396.2 Q380.0,373.1 400.4,420.0"/>
+          <path id="cam-emendas" class="mapa__caminho mapa__caminho--emendas" d="M379.4,305.2 Q349.9,352.6 400.4,420.0"/>
+              <g id="pg-bairros" class="mapa__pg" opacity="0" transform="translate(396.2,418.9) scale(0.00476)"><path d="M971,341L968,343L966,349L968,355L966,359L969,363L971,370L965,376L964,380L956,389L954,389L952,392L952,393L945,398L943,404L939,406L935,414L932,417L926,415L925,413L922,410L932,394L933,385L934,384L932,380L934,374L933,370L932,367L933,362L932,360L933,357L932,351L935,345L926,339L960,304L955,285L957,277L976,280L976,281L973,284L972,286L971,285L964,291L963,294L963,299L965,302L963,305L965,311L968,313L968,318L972,321L979,319L986,326L989,327L989,329L994,334L998,335L998,339L1000,339L1000,342L997,347L995,346L992,343L990,343L987,339L986,341L985,339L983,340L983,339L978,336L972,337L971,341Z" fill="#93c5fd"/><path d="M950,314L930,336L897,324L883,322L887,252L907,262L944,264L957,277L955,285L960,304L951,314Z" fill="#c4b5fd"/><path d="M886,272L883,322L853,321L840,267L862,257L876,249L880,253L887,252L886,271Z" fill="#86efac"/><path d="M847,297L853,321L832,322L830,324L806,328L781,335L762,298L840,267L845,288Z" fill="#fde68a"/><path d="M781,335L718,354L705,359L693,335L695,334L690,322L723,313L762,298Z" fill="#fdba74"/><path d="M693,335L705,359L658,377L642,383L600,350L644,335L690,322L695,334Z" fill="#f9a8d4"/><path d="M600,350L642,383L593,402L576,409L532,374L598,351Z" fill="#67e8f9"/><path d="M576,409L550,419L524,432L514,437L470,403L502,385L532,374Z" fill="#a5b4fc"/><path d="M470,403L514,437L456,464L444,470L407,441L468,404Z" fill="#bef264"/><path d="M444,470L426,477L420,481L336,523L318,532L290,510L407,441L438,465Z" fill="#fca5a5"/><path d="M318,532L220,581L212,586L190,569L290,510L313,528Z" fill="#93c5fd"/><path d="M141,623L125,631L107,617L190,569L212,586L143,622Z" fill="#c4b5fd"/><path d="M109,639L30,682L19,669L107,617L125,631L111,638Z" fill="#86efac"/><path d="M140,598L19,669L10,661L6,660L9,651L12,650L13,646L16,647L16,644L19,645L24,645L28,639L27,634L31,633L37,630L37,626L36,623L37,622L38,616L48,611L53,614L57,613L65,608L69,601L69,598L74,594L77,588L81,585L79,582L84,578L83,573L81,573L83,571L88,571L93,574L94,578L97,577L112,577L122,574L133,561L140,545L150,536L191,568L144,596Z" fill="#fde68a"/><path d="M238,540L191,568L150,536L155,534L159,531L165,530L175,523L178,519L180,519L181,513L183,511L186,511L187,508L189,508L191,507L192,508L195,508L196,506L199,506L202,503L204,504L206,500L205,495L205,493L208,493L208,490L258,529L241,538Z" fill="#fdba74"/><path d="M321,491L258,529L208,490L212,487L213,485L211,484L213,481L212,480L213,476L216,478L221,470L224,472L228,470L229,473L231,471L234,472L234,471L240,468L239,465L242,463L242,455L247,453L250,454L251,452L252,454L257,453L257,449L258,448L260,446L259,444L261,444L261,442L266,444L272,444L273,442L268,439L270,435L273,436L275,434L277,433L280,436L281,434L286,435L288,433L292,438L293,436L297,436L301,428L298,426L297,427L298,419L295,419L297,417L295,415L297,413L363,466L325,489Z" fill="#f9a8d4"/><path d="M326,392L395,448L363,466L297,413L301,413L301,411L304,410L304,404L308,407L312,401L312,400L314,398L316,400L317,394L319,395L321,393L326,392Z" fill="#67e8f9"/><path d="M400,409L426,429L395,448L326,392L324,389L325,385L328,384L333,389L334,387L330,384L331,382L333,380L335,383L337,383L338,379L335,377L331,378L331,377L339,374L342,371L346,373L347,368L398,408Z" fill="#a5b4fc"/><path d="M407,382L449,414L426,429L347,368L346,362L346,354L349,353L351,358L353,361L358,363L363,362L364,361L353,350L352,343L348,337L401,377Z" fill="#bef264"/><path d="M467,364L468,365L456,404L449,414L348,337L348,333L353,329L357,337L359,337L366,332L368,328L356,322L354,317L357,314L369,318L378,308L380,308L381,310L378,319L381,320L397,317L399,315L394,310L396,309L465,363Z" fill="#fca5a5"/><path d="M484,312L468,365L396,309L406,312L411,312L413,309L410,301L412,300L417,302L420,298L419,293L414,286L415,275L418,273L422,276L424,276L425,274L423,269L423,266L427,262L429,257L434,258L436,255L437,251L444,243L447,238L441,233L441,230L443,227L446,227L454,231L455,233L456,242L459,244L461,243L465,231L473,223L471,221L465,220L464,218L465,210L506,239Z" fill="#93c5fd"/><path d="M514,351L539,371L502,385L461,409L445,417L450,413L456,404L480,325Z" fill="#c4b5fd"/><path d="M542,324L582,356L549,368L539,371L514,351L538,328Z" fill="#86efac"/><path d="M601,329L603,340L611,346L582,356L542,324L546,322L559,321L569,316L584,292L585,295L590,301L597,306L598,310L600,311L598,314L600,329Z" fill="#fde68a"/><path d="M574,308L571,314L560,321L544,323L514,351L480,325L506,239L513,244L511,248L512,250L512,254L511,253L509,255L507,254L507,255L514,262L507,267L511,270L518,270L525,275L527,274L526,271L527,267L536,261L538,261L535,268L539,268L541,264L553,252L556,264L553,267L553,269L563,269L561,277L558,281L563,289L566,289L570,279L583,284L591,284L587,287L575,306Z" fill="#fdba74"/><path d="M651,308L659,317L664,329L611,346L603,340L602,337L599,316L600,311L598,310L597,306L590,301L584,292L591,284L597,283L604,285L619,295L631,289L639,289L643,293L643,303L650,307Z" fill="#f9a8d4"/><path d="M705,278L707,294L742,284L751,302L719,315L664,329L659,317L649,306L643,303L643,293L641,290L631,289L619,295L604,285L597,283L604,272L609,267L622,271L627,270L630,268L629,261L623,251L618,239L619,234L622,232L628,236L638,248L646,253L651,247L651,242L660,243L662,239L670,237L673,238L676,240L678,250L680,252L681,251L692,258L704,261L705,274Z" fill="#67e8f9"/><path d="M807,275L809,279L751,302L742,284L769,276L772,272L779,270L803,266L807,274Z" fill="#a5b4fc"/><path d="M465,210L464,218L465,220L471,221L473,223L465,231L461,243L458,244L456,242L455,233L454,231L446,227L443,227L441,232L442,235L447,237L446,241L437,251L435,258L429,257L427,262L423,266L423,269L425,274L424,276L422,276L418,273L415,275L414,286L419,293L420,298L417,302L412,300L410,301L413,309L411,312L405,312L396,309L394,310L399,315L397,317L381,320L378,319L381,310L380,308L378,308L369,318L357,314L355,315L354,319L356,322L368,328L366,332L359,337L357,337L353,329L348,333L348,337L352,343L353,350L364,361L362,363L356,362L351,359L350,354L347,353L346,362L347,366L347,372L345,373L342,371L339,374L331,377L331,378L335,377L338,379L337,383L335,383L333,380L330,383L334,387L334,389L330,387L328,384L325,385L324,389L326,392L321,393L319,395L317,394L316,400L314,398L312,400L312,402L308,407L304,404L304,410L301,411L301,413L298,413L295,415L297,417L295,419L298,419L297,427L298,426L301,428L297,436L293,436L292,438L288,433L286,435L281,434L280,436L277,433L275,434L273,436L269,435L268,440L273,442L272,444L266,444L261,442L261,444L259,444L260,446L257,449L257,453L252,454L251,452L250,454L247,453L242,455L242,463L239,465L239,469L234,471L234,472L231,471L229,473L228,470L224,472L221,470L216,478L213,476L212,480L213,481L211,484L213,485L212,487L207,490L208,493L205,494L206,500L204,504L202,503L199,506L196,506L195,508L192,508L191,507L189,508L187,508L186,510L183,511L181,513L180,519L178,519L175,523L165,530L159,531L155,534L148,537L140,545L133,561L122,574L112,577L97,577L94,578L91,572L87,570L84,571L81,573L83,573L84,578L79,582L81,585L77,588L74,594L69,598L69,601L65,608L57,613L53,614L50,612L48,612L42,613L38,616L37,622L36,623L37,626L37,630L31,633L27,634L28,639L24,645L19,645L16,644L15,647L13,646L12,650L9,651L6,660L5,658L4,650L0,647L9,625L20,610L19,605L22,603L26,595L31,579L34,575L42,573L46,569L46,566L40,562L39,559L41,556L40,551L44,546L39,539L46,527L43,520L43,516L36,513L37,511L43,509L43,506L45,504L44,499L41,496L41,493L51,478L59,471L50,468L50,465L46,462L35,461L36,459L35,457L29,455L27,451L21,445L19,442L14,439L32,407L34,389L36,384L30,378L31,373L32,370L37,366L47,355L54,349L55,345L65,337L77,323L90,313L100,301L98,288L91,282L94,264L92,258L88,253L82,241L84,228L100,214L101,210L105,207L106,202L114,199L121,192L133,191L142,187L148,185L153,182L158,174L158,166L160,164L160,158L185,126L188,116L195,110L209,106L214,101L238,97L245,88L247,82L251,80L255,73L264,69L271,57L280,48L288,45L297,44L308,42L324,27L347,10L355,9L371,0L377,1L388,7L396,8L405,11L413,25L416,35L406,40L396,52L393,59L386,65L386,72L392,82L406,92L411,96L417,97L421,100L426,108L432,110L445,121L444,125L436,132L432,138L438,146L444,147L447,150L447,154L445,165L449,167L449,169L445,176L447,179L445,184L452,188L450,197L451,200L454,202Z" fill="#bef264"/><path d="M952,235L957,239L962,241L967,244L965,249L966,254L965,257L966,259L965,265L968,268L970,268L971,273L976,278L975,279L957,277L944,264L907,262L887,252L880,253L876,249L881,246L922,210L935,197L935,202L949,217L949,222L946,226L951,234Z" fill="#fca5a5"/><path d="M893,235L882,245L862,257L809,279L803,266L779,270L780,262L785,256L783,235L785,221L788,217L797,212L801,205L796,186L797,180L803,170L812,164L814,161L814,154L823,148L831,145L840,154L843,164L850,171L873,185L891,192L900,192L907,190L915,185L921,178L924,179L932,187L931,192L935,197L895,234Z" fill="#93c5fd"/><path d="M783,241L785,256L780,262L779,271L773,272L769,276L707,294L704,261L692,258L681,251L680,252L678,250L676,240L670,237L662,239L660,243L651,242L645,232L648,225L672,215L687,213L695,209L707,194L720,184L724,175L728,171L732,170L742,182L751,187L759,188L773,185L780,182L783,179L782,155L786,149L789,148L805,154L814,154L813,163L804,169L797,179L796,186L801,202L801,206L797,212L785,219L783,235Z" fill="#c4b5fd"/></g><g class="mapa__planalto" transform="translate(339.4,271.2)" aria-hidden="true"><rect x="10" y="0" width="4" height="22" rx="1"/><rect x="16" y="0" width="4" height="22" rx="1"/><path d="M-2 26 H32 V29 H-2 Z"/><path d="M-6 22 Q2 30 9 22 Z"/><path d="M21 26 Q27 17 33 26 Z"/></g>
+              <circle id="moeda" class="mapa__moeda" r="11" cx="-50" cy="-50"/>
+              <text id="moeda-txt" class="mapa__moeda-txt" x="-50" y="-50" text-anchor="middle" dominant-baseline="central">R$</text>
+              <g class="mapa__ponto"><circle cx="379.4" cy="305.2" r="9"/><text x="393.4" y="299.2">Brasília</text><text class="mapa__sub" x="393.4" y="315.2">Governo federal</text></g>
+              <g class="mapa__ponto mapa__ponto--sp"><circle cx="369.6" cy="396.2" r="8"/><text x="265.6" y="384.2">Estado de SP</text></g>
+              <g class="mapa__ponto mapa__ponto--pg"><circle cx="400.4" cy="420.0" r="11"/><text x="416.4" y="426.0">Praia Grande</text></g>
+              <g id="interrogacao" class="mapa__interrogacao" opacity="0"><circle cx="399.8" cy="418.6" r="1.5"/><text x="399.8" y="418.7" text-anchor="middle" dominant-baseline="central">?</text></g>
+            </svg>
+          </div>
+
+          <div class="rastro-anim__painel" aria-live="polite">
+            <p class="rastro-anim__passo" id="passo-num">Passo 1 de 7</p>
+            <p class="rastro-anim__titulo" id="passo-titulo"></p>
+            <p class="rastro-anim__valor" id="passo-valor"></p>
+            <p class="rastro-anim__texto" id="passo-texto"></p>
+            <div class="rastro-barras" id="passo-barras" hidden></div>
+            <p class="rastro-anim__fonte" id="passo-fonte"></p>
+            <div class="rastro-anim__botoes">
+              <button type="button" class="botao-ouvir" id="btn-anterior">← Voltar</button>
+              <button type="button" class="botao-ouvir" id="btn-play">⏸ Pausar</button>
+              <button type="button" class="botao-ouvir" id="btn-proximo">Avançar →</button>
+              <button type="button" class="botao-ouvir" id="btn-ouvir"><i class="ti ti-volume" aria-hidden="true"></i> Ouvir</button>
+            </div>
+          </div>
+        </div>
+
+        <ul class="rastro-legenda" aria-label="Legenda das cores">
+          <li><span style="background:#7c3aed"></span>Saiu para Brasília</li>
+          <li><span style="background:#16a34a"></span>Voltou de Brasília</li>
+          <li><span style="background:#ca8a04"></span>Emendas federais</li>
+          <li><span style="background:#2563eb"></span>Veio do Estado</li>
+          <li><span style="background:#dc2626"></span>Não está claro</li>
+        </ul>
+        <div class="rastro-resumo">
+          <div class="rastro-resumo__item rastro-resumo__item--saiu"><span>Saiu para Brasília</span><strong>R$ 780,1 mi</strong></div>
+          <div class="rastro-resumo__item rastro-resumo__item--voltou"><span>Voltou de Brasília</span><strong>R$ 705,8 mi</strong></div>
+          <div class="rastro-resumo__item rastro-resumo__item--estado"><span>Veio do Estado</span><strong>R$ 309,8 mi</strong></div>
+          <div class="rastro-resumo__item rastro-resumo__item--gasto"><span>Foi pago pela Prefeitura</span><strong>R$ 2,32 bi</strong></div>
+          <div class="rastro-resumo__item rastro-resumo__item--duvida"><span>❓ Não está claro para onde foi</span><strong>R$ 713 milhões</strong><small>hospitais sem detalhe + "outros recursos" da saúde + dinheiro não usado</small></div>
+        </div>
+        <p class="fonte-peq">O "? R$ 713 mi" soma três valores de 2025 em que a Prefeitura mostra o total mas não o detalhe: R$ 370 mi dos hospitais, R$ 142 mi de "outros recursos" da saúde e R$ 201 mi que entraram e não foram usados. Isso não quer dizer que o dinheiro sumiu: quer dizer que o morador não consegue conferir. Veja os detalhes em <a href="siga-o-dinheiro.html">Siga o dinheiro</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       RODAPÉ COM MENU (igual em todas as páginas)
+       O que faz: repete o menu, mostra as fontes oficiais e tem o botão
+                  "Voltar ao topo".
+       Por que: a pessoa chega no fim da página e já vai para outro assunto
+                sem precisar subir tudo de novo.
+       ============================================================ -->
+  <footer class="rodape rodape--menu">
+    <div class="container rodape__grade">
+      <div class="rodape__coluna">
+        <p class="rodape__marca"><strong>De Olho na PG</strong></p>
+        <p>Para onde vai o dinheiro de Praia Grande.</p>
+        <p class="rodape__aviso">Projeto independente de transparência. Não somos ligados a nenhum partido ou político. Todos os dados vêm de fontes oficiais.</p>
+      </div>
+      <nav class="rodape__coluna" aria-label="Menu do rodapé">
+        <p class="rodape__titulo">Navegue</p>
+        <ul class="rodape__lista">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="siga-o-dinheiro.html">Siga o dinheiro</a></li>
+          <li><a href="rastro-do-dinheiro.html">Rastro do dinheiro</a></li>
+          <li><a href="quem-cuida.html">Quem cuida da cidade</a></li>
+          <li><a href="quanto-custou.html">Quanto custou</a></li>
+          <li><a href="impostometro.html">Impostômetro</a></li>
+          <li><a href="obras.html">Obras</a></li>
+          <li><a href="feiras-e-lazer.html">Feiras e Lazer</a></li>
+          <li><a href="denuncia.html">Denúncia</a></li>
+          <li><a href="vereadores.html">Vereadores (detalhes)</a></li>
+        </ul>
+      </nav>
+      <div class="rodape__coluna">
+        <p class="rodape__titulo">Fontes oficiais</p>
+        <ul class="rodape__lista">
+          <li><a href="https://transparencia.praiagrande.sp.gov.br/TDAPortalClient.aspx?417" target="_blank" rel="noopener noreferrer">Portal da Transparência de Praia Grande <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www.praiagrande.sp.leg.br/" target="_blank" rel="noopener noreferrer">Câmara Municipal de Praia Grande <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://ouvidoria.etransparencia.com.br/praiagrande.sp/wpstartpagenew.aspx" target="_blank" rel="noopener noreferrer">Pedir informação (e-SIC / Ouvidoria) <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www2.praiagrande.sp.gov.br/acompanhamento-obras" target="_blank" rel="noopener noreferrer">Acompanhamento de Obras <i class="ti ti-external-link link-externo__icone" aria-hidden="true"></i><span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container rodape__base">
+      <a href="#topo" class="botao-topo"><i class="ti ti-arrow-up" aria-hidden="true"></i> Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <!-- O script vem no fim do body: assim o HTML já existe quando o JS rodar. -->
+  <script src="js/app.js?v=36"></script>
+
+
+  <!-- ============================================================
+       ANIMAÇÃO DO RASTRO — versão 2 (ZOOM)
+       O que faz: o mapa começa no Brasil, aproxima no Estado de SP e
+                  depois em Praia Grande (bairros coloridos), como no
+                  Google Earth. Cada passo mostra um valor GRANDE.
+                  No fim, o ranking dos gastos e o "?" vermelho.
+       Por que: ideia da Jana — ver o caminho do dinheiro andando.
+       Sem animação se a pessoa pediu "reduzir movimento" no aparelho.
+       ============================================================ -->
+  <script>
+  (function () {
+    var VB = { brasil: [0, 0, 600, 580], sp: [292, 338, 185, 118], pg: [394.6, 416.6, 8.6, 6.2] };
+    var GASTOS = [["Educação", 738.4], ["Saúde", 558.6], ["Ruas, limpeza e obras", 298.4], ["Aposentados da Prefeitura", 190.6], ["Administração", 129.2], ["Saneamento", 73.3], ["Segurança (GCM)", 67.7], ["Câmara de Vereadores", 58.3]];
+    var RREO1 = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2001&id_ente=3541000";
+    var RREO2 = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=3541000";
+    var PASSOS = [
+      { cena: "brasil", cam: "pg-bsb", cor: "#7c3aed", titulo: "🇧🇷 Praia Grande manda para Brasília", valor: "R$ 780,1 milhões",
+        texto: "É o que moradores e empresas da cidade pagaram de impostos federais em 2025: Imposto de Renda, INSS, PIS/Cofins e outros.",
+        fonte: ["Receita Federal — arrecadação por município 2025", "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/dados-abertos/receitadata/arrecadacao/copy_of_arrecadacao-das-receitas-administradas-pela-rfb-por-municipio"] },
+      { cena: "brasil", cam: "bsb-pg", cor: "#16a34a", titulo: "🇧🇷 Brasília devolve para Praia Grande", valor: "R$ 705,8 milhões",
+        texto: "R$ 416,5 milhões repassados para a Prefeitura e R$ 289,2 milhões direto aos moradores (Bolsa Família, BPC e outros). De cada R$ 100 que saíram, voltaram cerca de R$ 90.",
+        fonte: ["Portal da Transparência do Governo Federal 2025", "https://portaldatransparencia.gov.br/localidades/3541000-praia-grande?ano=2025"] },
+      { cena: "brasil", cam: "emendas", cor: "#ca8a04", titulo: "🇧🇷 Emendas de deputados federais", valor: "+ de R$ 36 milhões",
+        texto: "Já estão dentro do que voltou de Brasília. Só um deputado, Alberto Mourão (hoje prefeito), indicou mais de R$ 36 milhões para a cidade no orçamento de 2025. O total de todos os deputados ainda está em levantamento.",
+        fonte: ["Revista Oeste, com dados apurados pelo Metrópoles", "https://revistaoeste.com/politica/ex-deputado-mandou-97-das-emendas-a-cidade-onde-hoje-e-prefeito/"] },
+      { cena: "sp", cam: "sp-pg", cor: "#2563eb", titulo: "🟨 O Estado de SP repassa", valor: "R$ 309,8 milhões",
+        texto: "O mapa se aproxima do Estado de São Paulo. É a parte da cidade no ICMS, no IPVA e em convênios do Governo do Estado em 2025.",
+        fonte: ["Relatório da Prefeitura ao Tesouro Nacional (RREO 2025)", RREO1] },
+      { cena: "pg", cam: null, cor: "#0b1f4d", bairros: true, titulo: "📍 Chegou em Praia Grande", valor: "R$ 2,73 bilhões",
+        texto: "Somando os impostos da cidade (IPTU, ISS), o que veio de Brasília, do Estado e do FUNDEB, entraram R$ 2,73 bilhões na Prefeitura em 2025 — R$ 7.407 por morador.",
+        fonte: ["Relatório da Prefeitura ao Tesouro Nacional (RREO 2025)", RREO1] },
+      { cena: "pg", cam: null, cor: "#16a34a", bairros: true, barras: true, titulo: "📊 Como foi gasto (ranking)", valor: "R$ 2,32 bilhões pagos",
+        texto: "As áreas que mais receberam dinheiro em 2025 (serviço entregue):",
+        fonte: ["RREO 2025, Anexo 2 — despesa por área", RREO2] },
+      { cena: "pg", cam: null, cor: "#dc2626", bairros: "cinza", duvida: true, titulo: "❓ Não está claro", valor: "? R$ 713 milhões",
+        texto: "R$ 370 milhões dos hospitais sem dizer quem recebeu, R$ 142 milhões de \"outros recursos\" da saúde sem origem e R$ 201 milhões que entraram e não foram usados. Não quer dizer que sumiu: quer dizer que o morador não consegue conferir.",
+        fonte: ["Veja o detalhe na página Siga o dinheiro", "siga-o-dinheiro.html"] }
+    ];
+    var reduzir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var el = function (id) { return document.getElementById(id); };
+    var svg = el("mapa-rastro"), moeda = el("moeda"), moedaTxt = el("moeda-txt"), interro = el("interrogacao"), pg = el("pg-bairros");
+    var atual = 0, tocando = !reduzir, timer = null, raf = null, rafZoom = null, vbAtual = VB.brasil.slice();
+
+    // Zoom suave: troca o "enquadramento" (viewBox) do mapa aos poucos
+    function zoom(alvo, aoFim) {
+      cancelAnimationFrame(rafZoom);
+      var ini = vbAtual.slice(), dur = reduzir ? 1 : 1400, t0 = null;
+      function q(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        // zoom "logarítmico" para não parecer que acelera de repente
+        vbAtual = ini.map(function (v, i) { return i < 2 ? v + (alvo[i] - v) * e : Math.exp(Math.log(v) + (Math.log(alvo[i]) - Math.log(v)) * e); });
+        svg.setAttribute("viewBox", vbAtual.join(" "));
+        if (k < 1) rafZoom = requestAnimationFrame(q); else aoFim && aoFim();
+      }
+      rafZoom = requestAnimationFrame(q);
+    }
+
+    function moverMoeda(cam, cor, aoFim) {
+      cancelAnimationFrame(raf);
+      document.querySelectorAll(".mapa__caminho").forEach(function (p) { p.classList.remove("ativo"); });
+      if (!cam) { moeda.setAttribute("cx", -50); moedaTxt.setAttribute("x", -50); aoFim && aoFim(); return; }
+      var path = el("cam-" + cam); path.classList.add("ativo"); path.style.stroke = cor; moeda.style.fill = cor;
+      var total = path.getTotalLength(), dur = reduzir ? 1 : 2200, t0 = null;
+      function quadro(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / dur), pt = path.getPointAtLength(total * k);
+        moeda.setAttribute("cx", pt.x); moeda.setAttribute("cy", pt.y);
+        moedaTxt.setAttribute("x", pt.x); moedaTxt.setAttribute("y", pt.y);
+        if (k < 1) raf = requestAnimationFrame(quadro); else aoFim && aoFim();
+      }
+      raf = requestAnimationFrame(quadro);
+    }
+
+    function barras(mostrar) {
+      var box = el("passo-barras"); box.hidden = !mostrar; if (!mostrar) return;
+      box.innerHTML = "";
+      var max = GASTOS[0][1];
+      GASTOS.forEach(function (g, i) {
+        var linha = document.createElement("div"); linha.className = "rb";
+        linha.innerHTML = '<span class="rb__nome"></span><span class="rb__trilho"><span class="rb__cheio"></span></span><span class="rb__valor"></span>';
+        linha.querySelector(".rb__nome").textContent = (i + 1) + "º " + g[0];
+        linha.querySelector(".rb__valor").textContent = "R$ " + g[1].toLocaleString("pt-BR") + " mi";
+        box.appendChild(linha);
+        setTimeout(function () { linha.querySelector(".rb__cheio").style.width = (g[1] / max * 100) + "%"; }, reduzir ? 0 : 120 * i + 50);
+      });
+    }
+
+    function mostrar(i) {
+      atual = (i + PASSOS.length) % PASSOS.length;
+      var p = PASSOS[atual];
+      svg.setAttribute("data-cena", p.cena);
+      el("passo-num").textContent = "Passo " + (atual + 1) + " de " + PASSOS.length;
+      el("passo-titulo").textContent = p.titulo;
+      el("passo-valor").textContent = p.valor;
+      el("passo-valor").style.color = p.cor;
+      el("passo-valor").classList.toggle("duvida", !!p.duvida);
+      el("passo-texto").textContent = p.texto;
+      var f = el("passo-fonte"); f.textContent = "Fonte: ";
+      var a = document.createElement("a"); a.href = p.fonte[1]; a.textContent = p.fonte[0];
+      if (/^https:/.test(p.fonte[1])) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      f.appendChild(a);
+      barras(!!p.barras);
+      pg.setAttribute("opacity", p.bairros ? "1" : "0");
+      pg.classList.toggle("cinza", p.bairros === "cinza");
+      interro.setAttribute("opacity", p.duvida ? "1" : "0");
+      interro.classList.toggle("pulsar", !!p.duvida && !reduzir);
+      clearTimeout(timer);
+      moverMoeda(null, null);
+      zoom(VB[p.cena], function () {
+        moverMoeda(p.cam, p.cor, function () {
+          if (tocando) timer = setTimeout(function () { mostrar(atual + 1); }, p.barras ? 7000 : (p.cam ? 3500 : 5500));
+        });
+      });
+    }
+
+    el("btn-proximo").addEventListener("click", function () { mostrar(atual + 1); });
+    el("btn-anterior").addEventListener("click", function () { mostrar(atual - 1); });
+    el("btn-play").addEventListener("click", function () {
+      tocando = !tocando; this.textContent = tocando ? "⏸ Pausar" : "▶ Tocar";
+      if (tocando) mostrar(atual + 1); else clearTimeout(timer);
+    });
+    if (!tocando) el("btn-play").textContent = "▶ Tocar";
+    var ouvir = el("btn-ouvir");
+    if (!("speechSynthesis" in window)) ouvir.hidden = true;
+    else ouvir.addEventListener("click", function () {
+      var p = PASSOS[atual]; speechSynthesis.cancel();
+      var extra = p.barras ? GASTOS.slice(0, 3).map(function (g) { return g[0] + ", " + g[1] + " milhões"; }).join(". ") : "";
+      var fala = new SpeechSynthesisUtterance(p.titulo.replace(/^\S+\s/, "") + ". " + p.valor.replace("?", "") + ". " + p.texto + " " + extra);
+      fala.lang = "pt-BR"; speechSynthesis.speak(fala);
+    });
+    mostrar(0);
+  })();
+  </script>
+
+</body>
+</html>

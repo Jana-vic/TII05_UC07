@@ -1,0 +1,51 @@
+{
+  "atualizado_em": "2026-11-24",
+  "cidades": {
+    "praia-grande": {
+      "nome": "Praia Grande",
+      "populacao": 368539,
+      "arrecadacao": {
+        "ano": 2026,
+        "previsto": 2638162772,
+        "arrecadado": 2332200808,
+        "fonte": "Portal da Transparência de Praia Grande",
+        "link": "https://transparencia.praiagrande.sp.gov.br/TDAPortalClient.aspx?417"
+      },
+      "saude": {
+        "ano": 2025,
+        "total": 572367244.92,
+        "por_habitante": 1635.49,
+        "fonte": "Relatório Anual de Gestão da Saúde 2025",
+        "link": "https://www2.praiagrande.sp.gov.br/servicos-online/saude-publica/relatorio-anual-gestao"
+      },
+      "merenda": {
+        "ano": 2024,
+        "pnae_federal_gasto": 10346633.41,
+        "alunos_rede_municipal": 54000,
+        "escolas_atendidas": 103,
+        "per_capita_federal_dia_fundamental": 0.57,
+        "per_capita_federal_dia_creche": 1.57,
+        "dias_letivos": 200,
+        "obs": "Só verba federal (PNAE). O complemento da Prefeitura não é divulgado.",
+        "fonte": "Atas do Conselho de Alimentação Escolar e Resolução CD/FNDE nº 1/2026"
+      },
+      "obras": {
+        "fonte": "Acompanhamento de Obras da Prefeitura",
+        "link": "https://www2.praiagrande.sp.gov.br/acompanhamento-obras",
+        "paralisadas": 0,
+        "lista": [
+          { "nome": "Pavimentação e drenagem", "bairro": "Princesa", "empresa": "Terracom Construções Ltda.", "valor": 64999975.12, "execucao": 16, "status": "em andamento" },
+          { "nome": "Troca de pavimento – R. Carlos Gomes e R. Paula Ney", "bairro": "Ocian", "empresa": "TMK Engenharia S.A.", "valor": 16032000.00, "execucao": 23, "status": "em andamento" },
+          { "nome": "Readequação do Canal Aviação", "bairro": "Aviação", "empresa": "TMK Engenharia S.A.", "valor": 7541739.04, "execucao": 39, "status": "em andamento" },
+          { "nome": "Microdrenagem e pavimento", "bairro": "Sítio do Campo", "empresa": "Agnus Engenharia Eireli", "valor": 4630000.00, "execucao": 94, "status": "em andamento" },
+          { "nome": "Pavimentação Av. Moisés Cardoso e Rua 9", "bairro": "Mirim", "empresa": "Construtora Ferreira Marques Ltda. EPP", "valor": 2800000.00, "execucao": 7, "status": "em andamento" },
+          { "nome": "Pavimentação Rua 17A e vizinhas", "bairro": "Vila Sônia", "empresa": "Agnus Engenharia Eireli", "valor": 1010000.00, "execucao": 56, "status": "em andamento" },
+          { "nome": "Sede da Fiscalização Náutica", "bairro": "Canto do Forte", "empresa": "Marcio G. Silva Ltda. ME", "valor": 690000.00, "execucao": 32, "status": "em andamento" },
+          { "nome": "Pavimento e microdrenagem – Rua Flamengo", "bairro": "Guilhermina", "empresa": "Terracom Construções Ltda.", "valor": 6980000.00, "execucao": 100, "status": "concluída" },
+          { "nome": "Readequação do Canal Negro Velho", "bairro": "Tupi", "empresa": "Agnus Engenharia Eireli", "valor": 4450000.00, "execucao": 100, "status": "concluída" },
+          { "nome": "Desassoreamento de galerias", "bairro": "Aviação", "empresa": "Construtora Ferreira Marques Ltda. EPP", "valor": 1211000.00, "execucao": 100, "status": "concluída" }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,537 @@
+{
+  "_LEIA_PRIMEIRO_CODEX": {
+    "objetivo": "Criar o 'Placar de trabalho' dos 23 vereadores na página vereadores.html. Ideia da Jana: mostrar quem realmente trabalha pela população (leis, projetos, pedidos à Prefeitura) e não quem só aparece na internet. Só fatos contados no sistema oficial da Câmara (SAPL), cada número com link de prova.",
+    "como_mostrar": [
+      "Uma tabela/lista com os 23 vereadores (foto pequena + nome + partido) e uma coluna para cada tipo: Leis aprovadas, Projetos de lei, Requerimentos, Indicações, Moções/homenagens.",
+      "A coluna 'Leis aprovadas' fica em destaque (estrela, cor mais forte), porque é a que mais muda a vida do morador.",
+      "Botão 'Ordenar por' com as opções: Nome (padrão), Mais leis aprovadas, Mais projetos de lei, Mais requerimentos, Mais indicações. Quem escolhe a ordem é o leitor.",
+      "Cada número é um link (nova aba) para a lista no SAPL, quando o campo link existir.",
+      "No celular, cada vereador vira um cartão com os números em linha.",
+      "Caixinha de explicação no topo com o texto do campo 'explicacao' e botão 'Ouvir'."
+    ],
+    "enquanto_nao_tiver_numero": "Os números já foram contados (21/11/2026). Mostrar o campo 'como_contamos' numa caixinha 'Como contamos' e 'curiosidades' em destaque. Ao tocar no número de leis, abrir a lista 'lista_leis' do vereador.",
+    "regras": [
+      "Não somar tudo num número só nem dar nota/medalha de 'melhor' ou 'pior'.",
+      "Sem adjetivos sobre vereador.",
+      "Mostrar o período contado (campo periodo) e a data da atualização.",
+      "Manter o visual aprovado do site (ver arquivo PARA O CODEX - Placar e NAO VOLTAR)."
+    ]
+  },
+  "titulo": "Placar de trabalho dos vereadores",
+  "explicacao": "Aqui contamos o que cada vereador apresentou na Câmara. Lei aprovada é o que mais muda a sua vida. Indicação é um pedido simples à Prefeitura, como tapar um buraco, por isso costuma aparecer em grande quantidade. Toque no número para ver a prova no site oficial da Câmara.",
+  "periodo": "1º de janeiro de 2025 a 21 de novembro de 2026 (leis aprovadas: só 2025)",
+  "atualizado_em": "2026-11-21",
+  "fonte": "Câmara Municipal de Praia Grande - Consulta de Proposituras e Normas",
+  "link_fonte": "https://www.praiagrande.sp.leg.br/processo-legislativo-consulta",
+  "tipos": [
+    {
+      "id": "leis_aprovadas",
+      "nome": "Leis aprovadas",
+      "destaque": true
+    },
+    {
+      "id": "projetos_lei",
+      "nome": "Projetos de lei (inclui lei complementar)"
+    },
+    {
+      "id": "requerimentos",
+      "nome": "Requerimentos (perguntas à Prefeitura)"
+    },
+    {
+      "id": "indicacoes",
+      "nome": "Indicações (pedidos simples)"
+    },
+    {
+      "id": "mocoes",
+      "nome": "Moções e homenagens"
+    }
+  ],
+  "vereadores": [
+    {
+      "id": "beto-rossi",
+      "nome": "Beto Rossi",
+      "leis_aprovadas": 1,
+      "projetos_lei": 12,
+      "requerimentos": 40,
+      "indicacoes": 1173,
+      "mocoes": 5,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=374",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=374",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=374",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=374",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "HUMBERTO LUIZ ROSSI PAULA",
+      "lista_leis": [
+        "LO 2290/2025 (PL 124/2025)"
+      ]
+    },
+    {
+      "id": "cadu-barbosa",
+      "nome": "Cadu Barbosa",
+      "leis_aprovadas": 5,
+      "projetos_lei": 35,
+      "requerimentos": 30,
+      "indicacoes": 166,
+      "mocoes": 10,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=2",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=2",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=2",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=2",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "CARLOS EDUARDO BARBOSA",
+      "lista_leis": [
+        "LO 2283/2025 (PL 105/2025)",
+        "LO 2266/2025 (PL 59/2025)",
+        "LO 2263/2025 (PL 58/2025)",
+        "LO 2248/2025 (PL 38/2025)",
+        "LO 2240/2025 (PL 13/2025)"
+      ]
+    },
+    {
+      "id": "clayton-polezzi",
+      "nome": "Clayton Polezzi",
+      "leis_aprovadas": 1,
+      "projetos_lei": 4,
+      "requerimentos": 23,
+      "indicacoes": 360,
+      "mocoes": 5,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=373",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=373",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=373",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=373",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "CLAYTON RICARDO POLEZZI",
+      "lista_leis": [
+        "LO 2261/2025 (PL 66/2025)"
+      ]
+    },
+    {
+      "id": "diego-alvares",
+      "nome": "Diego Alvares",
+      "leis_aprovadas": 0,
+      "projetos_lei": 14,
+      "requerimentos": 8,
+      "indicacoes": 635,
+      "mocoes": 0,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=371",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=371",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=371",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=371",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "DIEGO ALVARES DA SILVA",
+      "lista_leis": []
+    },
+    {
+      "id": "diego-vieira",
+      "nome": "Diego Vieira",
+      "leis_aprovadas": 2,
+      "projetos_lei": 13,
+      "requerimentos": 29,
+      "indicacoes": 315,
+      "mocoes": 1,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=372",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=372",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=372",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=372",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "DIEGO GOMES VIEIRA",
+      "lista_leis": [
+        "LO 2282/2025 (PL 92/2025)",
+        "LO 2269/2025 (PL 80/2025)"
+      ]
+    },
+    {
+      "id": "dr-marcelo-cruz",
+      "nome": "Dr. Marcelo Cruz",
+      "leis_aprovadas": 2,
+      "projetos_lei": 14,
+      "requerimentos": 10,
+      "indicacoes": 60,
+      "mocoes": 2,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=349",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=349",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=349",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=349",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "MARCELO CARVALHO CRUZ",
+      "lista_leis": [
+        "LO 2293/2025 (PL 114/2025)",
+        "LO 2284/2025 (PL 97/2025)"
+      ]
+    },
+    {
+      "id": "eduarda-campopiano",
+      "nome": "Eduarda Campopiano",
+      "leis_aprovadas": 3,
+      "projetos_lei": 20,
+      "requerimentos": 32,
+      "indicacoes": 998,
+      "mocoes": 3,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=370",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=370",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=370",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=370",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "MARIA EDUARDA MONTEIRO CAMPOPIANO",
+      "lista_leis": [
+        "LO 2291/2025 (PL 81/2025)",
+        "LO 2244/2025 (PL 23/2025)",
+        "LO 2239/2025 (PL 2/2025)"
+      ]
+    },
+    {
+      "id": "eduardo-xavier",
+      "nome": "Eduardo Xavier",
+      "leis_aprovadas": 2,
+      "projetos_lei": 23,
+      "requerimentos": 33,
+      "indicacoes": 1892,
+      "mocoes": 3,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=6",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=6",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=6",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=6",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "EDUARDO RODRIGUES XAVIER",
+      "lista_leis": [
+        "LO 2279/2025 (PL 85/2025)",
+        "LO 2271/2025 (PL 61/2025)"
+      ]
+    },
+    {
+      "id": "emerson-camargo",
+      "nome": "Emerson Camargo",
+      "leis_aprovadas": 3,
+      "projetos_lei": 9,
+      "requerimentos": 12,
+      "indicacoes": 62,
+      "mocoes": 1,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=122",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=122",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=122",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=122",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "EMERSON CAMARGO DOS SANTOS",
+      "lista_leis": [
+        "LO 2281/2025 (PL 54/2025)",
+        "LO 2277/2025 (PL 74/2025)",
+        "LO 2256/2025 (PL 40/2025)"
+      ]
+    },
+    {
+      "id": "gordinho-do-povo",
+      "nome": "Gordinho do Povo",
+      "leis_aprovadas": 3,
+      "projetos_lei": 12,
+      "requerimentos": 43,
+      "indicacoes": 1787,
+      "mocoes": 12,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=115",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=115",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=115",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=115",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "RODRIGO PENASSO DA SILVA",
+      "lista_leis": [
+        "LO 2270/2025 (PL 82/2025)",
+        "LO 2264/2025 (PL 75/2025)",
+        "LO 2258/2025 (PL 70/2025)"
+      ]
+    },
+    {
+      "id": "gugu-milgrau",
+      "nome": "Gugu Mil Grau",
+      "leis_aprovadas": 6,
+      "projetos_lei": 36,
+      "requerimentos": 70,
+      "indicacoes": 193,
+      "mocoes": 4,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=123",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=123",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=123",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=123",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "FRANCISCO DE ARAÚJO LIMA JUNIOR",
+      "lista_leis": [
+        "LO 2295/2025 (PL 129/2025)",
+        "LO 2294/2025 (PL 123/2025)",
+        "LO 2268/2025 (PL 78/2025)",
+        "LO 2252/2025 (PL 55/2025)",
+        "LO 2249/2025 (PL 18/2025)",
+        "LO 2245/2025 (PL 15/2025)"
+      ]
+    },
+    {
+      "id": "hugu-ribeiro",
+      "nome": "Hugu Ribeiro",
+      "leis_aprovadas": 0,
+      "projetos_lei": 6,
+      "requerimentos": 74,
+      "indicacoes": 942,
+      "mocoes": 9,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=7",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=7",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=7",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=7",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "HUGULINO ALVES RIBEIRO",
+      "lista_leis": []
+    },
+    {
+      "id": "janaina-ballaris",
+      "nome": "Janaina Ballaris",
+      "leis_aprovadas": 6,
+      "projetos_lei": 28,
+      "requerimentos": 53,
+      "indicacoes": 169,
+      "mocoes": 18,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=9",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=9",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=9",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=9",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "JANAINA BALLARIS SILVA",
+      "lista_leis": [
+        "LO 2299/2025 (PL 146/2025)",
+        "LO 2292/2025 (PL 101/2025)",
+        "LO 2289/2025 (PL 86/2025)",
+        "LO 2262/2025 (PL 43/2025)",
+        "LO 2260/2025 (PL 42/2025)",
+        "LO 2247/2025 (PL 21/2025)"
+      ]
+    },
+    {
+      "id": "jose-carlos",
+      "nome": "Zezão",
+      "leis_aprovadas": 0,
+      "projetos_lei": 2,
+      "requerimentos": 14,
+      "indicacoes": 111,
+      "mocoes": 5,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=116",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=116",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=116",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=116",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "José Carlos Oliveira Santos",
+      "lista_leis": []
+    },
+    {
+      "id": "marcio-castilho",
+      "nome": "Marcinho MJ",
+      "leis_aprovadas": 0,
+      "projetos_lei": 6,
+      "requerimentos": 17,
+      "indicacoes": 227,
+      "mocoes": 0,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=126",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=126",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=126",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=126",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "MÁRCIO CASTILHO",
+      "lista_leis": []
+    },
+    {
+      "id": "marcio-alemao",
+      "nome": "Marcio Alemão",
+      "leis_aprovadas": 2,
+      "projetos_lei": 18,
+      "requerimentos": 61,
+      "indicacoes": 1098,
+      "mocoes": 24,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=118",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=118",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=118",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=118",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "MARCIO GLAUBER VICENTE DE OLIVEIRA",
+      "lista_leis": [
+        "LO 2308/2025 (PL 132/2025)",
+        "LO 2246/2025 (PL 27/2025)"
+      ]
+    },
+    {
+      "id": "marquinho",
+      "nome": "Marquinho",
+      "leis_aprovadas": 0,
+      "projetos_lei": 1,
+      "requerimentos": 53,
+      "indicacoes": 299,
+      "mocoes": 0,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=13",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=13",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=13",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=13",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "MARCO ANTONIO DE SOUSA",
+      "lista_leis": []
+    },
+    {
+      "id": "martins",
+      "nome": "Martins",
+      "leis_aprovadas": 0,
+      "projetos_lei": 9,
+      "requerimentos": 30,
+      "indicacoes": 150,
+      "mocoes": 1,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=375",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=375",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=375",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=375",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "ANDERSON DOS SANTOS MARTINS DE SOUZA",
+      "lista_leis": []
+    },
+    {
+      "id": "natanael-vieira",
+      "nome": "Natanael Vieira",
+      "leis_aprovadas": 1,
+      "projetos_lei": 2,
+      "requerimentos": 12,
+      "indicacoes": 93,
+      "mocoes": 5,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=14",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=14",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=14",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=14",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "NATANAEL VIEIRA DE OLIVEIRA",
+      "lista_leis": [
+        "LO 2301/2025 (PL 142/2025)"
+      ]
+    },
+    {
+      "id": "paulo-monteiro",
+      "nome": "Paulo Monteiro",
+      "leis_aprovadas": 5,
+      "projetos_lei": 25,
+      "requerimentos": 70,
+      "indicacoes": 288,
+      "mocoes": 10,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=274",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=274",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=274",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=274",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "PAULO CESAR MONTEIRO SILVEIRA",
+      "lista_leis": [
+        "LO 2300/2025 (PL 109/2025)",
+        "LO 2285/2025 (PL 90/2025)",
+        "LO 2253/2025 (PL 64/2025)",
+        "LO 2250/2025 (PL 24/2025)",
+        "LO 2238/2025 (PL 5/2025)"
+      ]
+    },
+    {
+      "id": "renata-zabeu",
+      "nome": "Renata Zabeu",
+      "leis_aprovadas": 4,
+      "projetos_lei": 6,
+      "requerimentos": 2,
+      "indicacoes": 292,
+      "mocoes": 4,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=124",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=124",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=124",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=124",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "RENATA ZABEU LUZ",
+      "lista_leis": [
+        "LO 2273/2025 (PL 91/2025)",
+        "LO 2267/2025 (PL 72/2025)",
+        "LO 2265/2025 (PL 71/2025)",
+        "LO 2259/2025 (PL 56/2025)"
+      ]
+    },
+    {
+      "id": "romulo-brasil",
+      "nome": "Rômulo Brasil",
+      "leis_aprovadas": 0,
+      "projetos_lei": 2,
+      "requerimentos": 4,
+      "indicacoes": 358,
+      "mocoes": 4,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=17",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=17",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=17",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=17",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "ROMULO BRASIL REBOUÇAS",
+      "lista_leis": []
+    },
+    {
+      "id": "serginho-sim",
+      "nome": "Serginho Sim",
+      "leis_aprovadas": 0,
+      "projetos_lei": 2,
+      "requerimentos": 1,
+      "indicacoes": 307,
+      "mocoes": 8,
+      "links": {
+        "projetos_lei": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=30&autor_selecionado=18",
+        "requerimentos": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=28&autor_selecionado=18",
+        "indicacoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=27&autor_selecionado=18",
+        "mocoes": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/relatorios/result_materias.php?inicio_origem_externa=2025-01-01&fim_origem_externa=2026-11-21&tipo_materia=29&autor_selecionado=18",
+        "leis_aprovadas": "https://www.praiagrande.sp.leg.br/dispositivo/ideCustom/camarapg_publico/normas/listagem-li.php?gr[epcNormativa]=1&gr[inicioPeri]=2025-01-01&gr[fimPeri]=2025-12-31"
+      },
+      "nome_na_camara": "SERGIO LUIZ SCHIANO DE SOUZA",
+      "lista_leis": []
+    }
+  ],
+  "como_contamos": [
+    "Projetos, requerimentos, indicações e moções: contados no sistema oficial da Câmara (Relatório Geral), por autor, de 01/01/2025 a 21/11/2026. Cada número é um link para a lista na Câmara.",
+    "Leis aprovadas: o sistema da Câmara NÃO mostra o autor das leis. Por isso comparamos o texto (ementa) de cada lei de 2025 com o texto dos projetos de lei e achamos de quem era o projeto. A lista das leis de cada vereador aparece ao tocar no número.",
+    "As leis de 2026 ainda não estão publicadas no sistema de normas da Câmara (só 1 lei de 2026 aparece). Por isso a coluna mostra só 2025.",
+    "Indicação é um pedido simples à Prefeitura (ex.: tapar buraco). Por isso aparece em grande quantidade e não deve ser comparada com lei aprovada."
+  ],
+  "curiosidades": [
+    "Em 2025 e 2026 os vereadores fizeram 12.034 indicações: mais de 17 por dia, contando sábado e domingo.",
+    "Das 77 leis de 2025 encontradas no sistema, 24 vieram da Prefeitura (Executivo) e as outras dos vereadores e da Mesa da Câmara.",
+    "Em 2025 e 2026 foram 347 projetos de lei e 724 requerimentos (perguntas oficiais à Prefeitura)."
+  ]
+}

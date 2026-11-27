@@ -1,0 +1,133 @@
+{
+  "_LEIA_PRIMEIRO_CODEX": {
+    "objetivo": "Criar o card/seção 'Segurança: roubos x dinheiro' no site De Olho na PG. A ideia da Jana: mostrar, lado a lado, quanto das emendas dos vereadores foi para segurança (quase nada) e quantos roubos e furtos acontecem em Praia Grande. Qualquer morador, mesmo quem lê pouco, tem que entender em 5 segundos.",
+    "onde_colocar": "Na home (index.html), logo depois do card 'Quanto custou?'. Na página vereadores.html, colocar um link pequeno 'Ver segurança' perto do resumo das emendas.",
+    "como_mostrar": [
+      "Bloco 1 (dinheiro): barra horizontal de 100 quadradinhos (como um copo de 100 gotas). Pintar menos de 1 quadradinho em azul = segurança (0,95%). Texto grande: 'De cada R$ 100 das emendas, menos de R$ 1 foi para segurança.'",
+      "Bloco 2 (roubos): números grandes com ícone (celular, carro/moto). Ex.: '2.038 celulares furtados ou roubados em 4 meses e meio = cerca de 15 por dia'.",
+      "Bloco 3 (bairros): lista simples dos bairros com mais casos, com o nome do bairro em negrito.",
+      "Bloco 4 (lado bom): mostrar a notícia boa (roubo de carga zerado) para o site ser justo.",
+      "Bloco 5 (atenção): caixinha cinza com o texto do campo 'aviso_justo'.",
+      "Bloco 6 (justo): mostrar o campo gasto_prefeitura_2025 logo abaixo do bloco do dinheiro das emendas, para o leitor saber que a segurança também recebe dinheiro do orçamento da Prefeitura."
+    ],
+    "regras": [
+      "Todo número tem que ter o link da fonte, abrindo em nova aba (target=_blank rel=noopener).",
+      "Mostrar sempre o período do dado (ex.: 'jan a maio de 2025'). Nunca dizer que é de 2026 se não for.",
+      "Não usar adjetivo contra político, não fazer ranking de vereador, não acusar ninguém. Só fatos.",
+      "Escrever 'veículos' (carro e moto juntos), porque a SSP não separa moto nesses dados.",
+      "Botão 'Ouvir' (speechSynthesis pt-BR) lendo o texto_falado.",
+      "Cores: azul #2563EB para dinheiro, vermelho suave para roubos, verde para o lado bom. Funcionar bem no celular."
+    ],
+    "atualizacao": "Os números da cidade em 2026 ainda vão ser buscados no site da SSP. Quando chegarem, a Jana troca só este arquivo; o código não muda."
+  },
+  "titulo": "Segurança: roubos x dinheiro",
+  "subtitulo": "Quanto das emendas foi para segurança e quantos roubos acontecem na cidade",
+  "dinheiro_emendas_2026": {
+    "total_emendas": 12650000,
+    "total_seguranca": 120000,
+    "percentual_seguranca": 0.95,
+    "frase": "De cada R$ 100 das emendas dos vereadores, menos de R$ 1 foi para segurança.",
+    "emendas_seguranca": [
+      {
+        "o_que": "Guarda Municipal nas escolas (GAPE)",
+        "valor": 70000,
+        "vereador": "Zezão"
+      },
+      {
+        "o_que": "Guardiã Maria da Penha",
+        "valor": 25000,
+        "vereador": "Janaina Ballaris"
+      },
+      {
+        "o_que": "Equipamentos para o 45º Batalhão da PM",
+        "valor": 25000,
+        "vereador": "Martins"
+      }
+    ],
+    "fonte": "Prefeitura de Praia Grande - Emendas Parlamentares",
+    "link_fonte": "https://www2.praiagrande.sp.gov.br/emendas-parlamentares"
+  },
+  "roubos_e_furtos": [
+    {
+      "tipo": "celular",
+      "icone": "celular",
+      "numero": 2038,
+      "texto": "celulares furtados ou roubados",
+      "periodo": "janeiro a meados de maio de 2025",
+      "curiosidade": "Cerca de 15 por dia, ou 1 a cada hora e meia.",
+      "detalhe": "Praia Grande foi a cidade com mais casos no litoral de SP.",
+      "fonte": "Diário do Litoral, com dados da SSP-SP",
+      "link_fonte": "https://www.diariodolitoral.com.br/cotidiano/praia-grande-lidera-lista-de-furtos-e-roubos-de-celulares-no-litoral/199430/"
+    },
+    {
+      "tipo": "roubos_ano",
+      "icone": "alerta",
+      "numero": 3075,
+      "texto": "roubos registrados no ano (a maior quantidade da Baixada Santista)",
+      "periodo": "2023",
+      "fonte": "Gazeta SP, com dados da SSP-SP",
+      "link_fonte": "https://www.gazetasp.com.br/estado/praia-grande-e-santos-lideram-casos-de-furtos-e-roubos-ao-longo-de/"
+    },
+    {
+      "tipo": "furtos_ano",
+      "icone": "alerta",
+      "numero": 6864,
+      "texto": "furtos registrados no ano (a maior quantidade da Baixada Santista)",
+      "periodo": "2023",
+      "fonte": "Gazeta SP, com dados da SSP-SP",
+      "link_fonte": "https://www.gazetasp.com.br/estado/praia-grande-e-santos-lideram-casos-de-furtos-e-roubos-ao-longo-de/"
+    }
+  ],
+  "bairros": {
+    "celular": {
+      "periodo": "1º semestre de 2025",
+      "lista": [
+        {
+          "bairro": "Vila Caiçara",
+          "casos": 96
+        }
+      ],
+      "fonte": "Diário do Litoral, com dados da SSP-SP",
+      "link_fonte": "https://www.diariodolitoral.com.br/cotidiano/anda-com-o-celular-na-mao-veja-os-bairros-mais-perigosos-de-praia/"
+    },
+    "veiculos_carro_e_moto": {
+      "periodo": "1º semestre de 2025",
+      "lista": [
+        {
+          "bairro": "Tupi",
+          "casos": 95
+        },
+        {
+          "bairro": "Nova Mirim",
+          "casos": 66
+        },
+        {
+          "bairro": "Ocian",
+          "casos": 43
+        }
+      ],
+      "fonte": "Diário do Litoral, com dados da SSP-SP",
+      "link_fonte": "https://www.diariodolitoral.com.br/policia/litoral-de-sp-tem-lista-de-bairros-onde-nao-se-deve-andar-com-carro-ou/"
+    }
+  },
+  "estrutura_da_cidade": {
+    "guardas_municipais": 62,
+    "cameras": 1141,
+    "periodo": "informado pela Prefeitura em 2023",
+    "fonte": "Gazeta SP",
+    "link_fonte": "https://www.gazetasp.com.br/estado/praia-grande-e-santos-lideram-casos-de-furtos-e-roubos-ao-longo-de/"
+  },
+  "lado_bom": {
+    "texto": "Roubo de carga zerado: 11 casos no 1º trimestre de 2025 e nenhum no 1º trimestre de 2026.",
+    "fonte": "ABC do ABC, com dados da SSP-SP",
+    "link_fonte": "https://abcdoabc.com.br/roubos-de-carga-baixada-santista-queda-84/"
+  },
+  "aviso_justo": "A Polícia Militar e a Polícia Civil são do Governo do Estado. A Prefeitura cuida da Guarda Municipal (GCM), das câmeras e da iluminação. A emenda é só uma das ferramentas do vereador.",
+  "texto_falado": "Segurança. De cada cem reais das emendas dos vereadores em 2026, menos de um real foi para segurança. Enquanto isso, de janeiro a maio de 2025, foram mais de dois mil celulares furtados ou roubados em Praia Grande. Cerca de quinze por dia. A polícia é do Governo do Estado, mas a cidade cuida da Guarda Municipal e das câmeras.",
+  "gasto_prefeitura_2025": {
+    "valor": 67684714,
+    "texto": "Além das emendas, a Prefeitura gastou R$ 67,7 milhões com segurança pública (Guarda Municipal) em 2025, valor entregue (liquidado) no ano.",
+    "fonte": "Relatório Resumido da Execução Orçamentária 2025 (Tesouro Nacional), Anexo 2 - função Segurança Pública",
+    "link_fonte": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=3541000"
+  }
+}
