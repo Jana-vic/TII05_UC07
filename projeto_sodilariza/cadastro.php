@@ -9,12 +9,31 @@
             <h2>Criar Conta de Doador</h2>
             <p>Preencha seus dados para participar das campanhas de arrecadação.</p>
         </div>
+        <?php if(isset($_GET['erro'])){
+                $mensagensErro = [
+                    'campos_obrigatorios' => 'Por favor, preencha todos os campos',
+                    'email_invalido' => 'O email informado é inválido',
+                    'senhas_diferentes' => 'As senhas devem coincidir',
+                    'senha_curta' => 'A senha deve ter no mínimo 6 caracteres',
+                    'endereco_invalido' => 'O endereço informado é inválido',
+                    'email_existente' => 'O email informado já está cadastrado',
+                    'sistema' => 'Ocorreu um erro no sistema. Tente novamente mais tarde.'
+                ];
+                $codigo = $_GET['erro'];
+                $texto = $mensagensErro[$codigo] ?? 'Erro desconhecido';
+                echo "<div class='alerta alerta-erro texto-erro'>".htmlspecialchars($texto)."</div>";
+            } ?>
+
+
+        
+
+        <div id="erro-form" class="alerta alerta-erro texto-erro"></div>
 
         <form
             id="form-cadastro"
             class="formulario"
             method="POST"
-            action="actions/auth_register.php" >
+            action="actions/auth_cadastro.php" >
 
 
             <fieldset class="grupo-secao">
@@ -72,7 +91,7 @@
                             minlength="6"
                             autocomplete="new-password"
                             required>
-                            <small id="erro-senha" class="mesagem-erro"></small>
+                            <small id="erro-senha" class="mensagem-erro"></small>
 
                     </div>
 
@@ -156,7 +175,7 @@
 
             </fieldset>
 
-            <button type="submit" class="btn-sustentavel btn-grande">
+            <button type="submit" class="btn-sustentavel btn-bloco btn-grande">
                 Cadastrar
             </button>
 

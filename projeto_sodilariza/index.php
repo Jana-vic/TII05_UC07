@@ -1,6 +1,11 @@
+<?php session_start(); ?>
 <?php include 'includes/header.php'; ?>
 
 <main class = 'conteudo-principal'>
+
+    <?php if(isset($_SESSION['usuario_nome'])): ?>
+        <div class = 'alerta alerta-sucesso texto-sucesso'>Olá, <?php echo htmlspecialchars($_SESSION['usuario_nome']); ?>! Login realizado com sucesso.</div>
+    <?php endif; ?>
 
     <section class = 'hero-section'>
 
