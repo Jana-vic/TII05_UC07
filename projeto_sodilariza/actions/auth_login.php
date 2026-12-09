@@ -25,7 +25,7 @@ try{
 
 
     if (!$usuario || !password_verify($senha, $usuario['senha'])) {
-        header('location: ../login.php?error=credenciais');
+        header('location: ../login.php?erro=credenciais');
         exit;
     }
 
@@ -45,4 +45,3 @@ try{
     header('location: ../login.php?erro=sistema');
     exit;
 }
-?>

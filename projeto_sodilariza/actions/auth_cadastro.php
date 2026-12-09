@@ -1,9 +1,5 @@
 <?php
 
-// echo'<pre>';
-// print_r($_POST);
-// echo'</pre>';
-// exit;
 
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -81,7 +77,3 @@
         header('location: ../cadastro.php?erro=sistema');
         exit;
     }
-
-?>
-
- 

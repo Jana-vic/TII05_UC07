@@ -6,9 +6,9 @@
       <p>Acesse sua conta para acompanhar ou registrar suas doações.</p>
     </div>
     <?php
-        if(isset($_GET['sucesso']))
-            $mensagemSucesso = [
-        'cadastro' => 'Cadastro realizado com sucesso! Faça login para acessar sua conta.'
+        $mensagemSucesso = [
+            'cadastro' => 'Cadastro realizado com sucesso! Faça login para acessar sua conta.',
+            'logout' => 'Você saiu da sua conta.'
         ];
 
         $texto = $mensagemSucesso[$_GET['sucesso'] ?? ''] ?? '';
@@ -20,22 +20,23 @@
     <?php
         if(isset($_GET['erro'])){
             $mensagensErro = [
-                'campos_obrigatorios' => 'Preencha o e-mail e a senha',
-                'dados_invalidos' => 'E-mail ou senha incorretos',
-                'sistema' => 'Ocorreu um erro no sistema. Tente novamente mais tarde.'
+                'credenciais'=>'E-mail ou senha incorretos',
+                'campos_vazios'=>'Preencha e-mail e senha',
+                'acesso_negado'=>'Faça login para continuar',
+                'sistema'=>'Erro ao tentar autenticar,tente novamente mais tarde.'
             ];
-            $textoErro = $mensagensErro[$_GET['erro']] ?? 'Erro desconhecido';
+            $textoErro = $mensagensErro[$_GET['erro']] ?? 'Não foi possivel realizar o login';
             echo "<div class='alerta alerta-erro texto-erro'>".htmlspecialchars($textoErro)."</div>";
         }
     ?>
-    <form id="form-login"class="formulario"method="POST" action="actions/auth_login.php">
+    <form id="form-login" class="formulario" method="POST" action="actions/auth_login.php">
       <div class="grupo-input">
         <label for="email-login">Email:</label>
-        <input type="email" id="email-login" name="email"placeholder="Digite seu email"autocomplete="current-email" required>
+        <input type="email" id="email-login" name="email" placeholder="Digite seu email" autocomplete="email" required>
       </div>
       <div class="grupo-input">
         <label for="senha-login">Senha:</label>
-        <input type="password" id="senha-login" name="senha"placeholder="Digite sua senha"autocomplete="current-password" required>
+        <input type="password" id="senha-login" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
       </div>
      <div class="grupo-input"></div>
       <button type="submit" class="btn-sustentavel btn-bloco">Entrar</button>
